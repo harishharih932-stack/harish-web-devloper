@@ -1,0 +1,276 @@
+:root {
+  /* Apple-grade Warm Alabaster Porcelain + Burnished Champagne Gold */
+  --bg: #F3F2EE;
+  --paper: #ECEAE4;
+  --paper-alt: #E4E1D8;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.88);
+  --ink: #141413;
+  --ink-secondary: #53504A;
+  --ink-muted: #7C786F;
+  --border: rgba(20, 20, 19, 0.085);
+  --border-strong: rgba(20, 20, 19, 0.18);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --accent: #9A7532;
+  --accent-hover: #7E5E24;
+  --accent-soft: rgba(154, 117, 50, 0.1);
+  --accent-contrast: #FFFFFF;
+  --gold-foil: #C5A159;
+  --gold-line: rgba(154, 117, 50, 0.34);
+  --alert: #8A2C2C;
+  --alert-soft: rgba(138, 44, 44, 0.09);
+  --grid-dot: rgba(20, 20, 19, 0.08);
+  --trace-base: rgba(20, 20, 19, 0.14);
+  --ambient-1: rgba(206, 181, 132, 0.28);
+  --ambient-2: rgba(176, 178, 171, 0.24);
+  --ambient-3: rgba(217, 203, 174, 0.22);
+  --shadow-glass: 0 10px 36px rgba(17, 17, 15, 0.055), 0 1px 2px rgba(17, 17, 15, 0.04);
+  --shadow-elevated: 0 32px 84px rgba(15, 15, 13, 0.18), 0 2px 8px rgba(15, 15, 13, 0.06);
+}
+
+.dark {
+  /* Deep Space Black / Anodized Obsidian + Champagne Gold */
+  --bg: #0A0A0B;
+  --paper: #121214;
+  --paper-alt: #18181B;
+  --surface: rgba(24, 24, 27, 0.68);
+  --surface-strong: rgba(28, 28, 32, 0.86);
+  --ink: #F5F3EE;
+  --ink-secondary: #B4AFA5;
+  --ink-muted: #827D73;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --glass-highlight: rgba(255, 255, 255, 0.12);
+  --accent: #D2B270;
+  --accent-hover: #E3C991;
+  --accent-soft: rgba(210, 178, 112, 0.13);
+  --accent-contrast: #0A0A0B;
+  --gold-foil: #D2B270;
+  --gold-line: rgba(210, 178, 112, 0.34);
+  --alert: #DE857C;
+  --alert-soft: rgba(222, 133, 124, 0.12);
+  --grid-dot: rgba(255, 255, 255, 0.065);
+  --trace-base: rgba(255, 255, 255, 0.14);
+  --ambient-1: rgba(185, 148, 78, 0.14);
+  --ambient-2: rgba(94, 96, 91, 0.16);
+  --ambient-3: rgba(130, 108, 66, 0.1);
+  --shadow-glass: 0 12px 38px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-elevated: 0 36px 92px rgba(0, 0, 0, 0.68), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.008em;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    transition: background-color 280ms ease, color 280ms ease;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-text {
+  text-wrap: balance;
+}
+
+/* Signature restrained italic burnished gold word */
+.gold-word {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: -0.012em;
+}
+
+/* Authentic Apple-grade frosted glass panel */
+.apple-glass {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  box-shadow: var(--shadow-glass), inset 0 1px 0 var(--glass-highlight);
+}
+
+.apple-glass-strong {
+  background-color: var(--surface-strong);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(34px) saturate(170%);
+  -webkit-backdrop-filter: blur(34px) saturate(170%);
+  box-shadow: var(--shadow-elevated), inset 0 1px 0 var(--glass-highlight);
+}
+
+.apple-dock {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08), inset 0 1px 0 var(--glass-highlight);
+}
+
+/* Subtle warm studio ambient mesh behind frosted glass */
+.studio-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 52% at 14% 8%, var(--ambient-1) 0%, transparent 66%),
+    radial-gradient(54% 48% at 88% 18%, var(--ambient-2) 0%, transparent 68%),
+    radial-gradient(58% 48% at 52% 96%, var(--ambient-3) 0%, transparent 72%);
+}
+
+/* Subtle brushed metallic micro-grain on AmEx-inspired cards */
+.card-grain {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.024) 0px,
+      rgba(255, 255, 255, 0.024) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0) 42%,
+      rgba(0, 0, 0, 0.18) 100%
+    );
+}
+
+/* Neural network dark/light precision canvas */
+.neural-canvas {
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--grid-dot) 0.85px, transparent 0.85px);
+  background-size: 18px 18px;
+}
+
+/* Editorial underline link */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--accent);
+  transition: color 180ms ease;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover,
+.editorial-link:focus-visible {
+  color: var(--ink);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Neural synaptic pulse animations */
+@keyframes synapse-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.synapse-active {
+  stroke-dasharray: 4 7;
+  animation: synapse-flow 1.45s linear infinite;
+}
+
+@keyframes neuron-breathe {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.16);
+  }
+}
+
+.neuron-ring-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neuron-breathe 2.6s ease-in-out infinite;
+}
+
+/* Smooth custom scrollbars */
+.arch-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.arch-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.arch-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+.arch-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .synapse-active,
+  .neuron-ring-pulse {
+    animation: none;
+  }
+}

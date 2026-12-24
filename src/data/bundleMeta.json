@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-23T05:28:07.130Z",
+  "profile": "harishharih932-stack",
+  "totalRepositories": 173,
+  "totalCodeFilesIncluded": 4839,
+  "publicRepositories": 37,
+  "privateRepositories": 136,
+  "totalGroupedProjects": 64,
+  "totalLiveDeployments": 83,
+  "totalPublicCodeProjects": 17,
+  "languages": [
+    {
+      "name": "TypeScript",
+      "count": 149
+    },
+    {
+      "name": "JavaScript",
+      "count": 9
+    },
+    {
+      "name": "HTML",
+      "count": 7
+    },
+    {
+      "name": "C++",
+      "count": 4
+    },
+    {
+      "name": "Python",
+      "count": 3
+    },
+    {
+      "name": "CSS",
+      "count": 1
+    }
+  ]
+}

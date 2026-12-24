@@ -1,0 +1,4159 @@
+[
+  {
+    "title": "SimpleESP Web IDE",
+    "category": "IoT",
+    "featured": true,
+    "repo": "DEE",
+    "problem": "Microcontroller coding is hard for beginners",
+    "solution": "Browser IDE that turns simple language into ESP32 code and flashes the board over USB",
+    "highlights": [
+      "Own transpiler",
+      "Web Serial",
+      "ESP32"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "dee-IDE-",
+      "harish-IDE"
+    ],
+    "live_links": [
+      {
+        "label": "DEE",
+        "url": "https://dee-2027-tau.vercel.app"
+      },
+      {
+        "label": "dee-IDE-",
+        "url": "https://dee-phi-five.vercel.app"
+      }
+    ],
+    "flow": [
+      "Simple language",
+      "Transpiler",
+      "ESP32 code",
+      "Flash over USB"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "coding software",
+    "readme_bullets": [],
+    "key_files": [
+      "public/firmware/SimpleESP_Firmware_v2.ino",
+      "src/language/transpiler.ts",
+      "src/language/naturalParser.ts",
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/Sidebar.tsx",
+      "src/components/Toolbar.tsx",
+      "src/components/StatusBar.tsx"
+    ],
+    "file_count": 115,
+    "commit_count": 11,
+    "latest_push": "2026-12-13",
+    "latest_commit": "chore: configure npm legacy peer deps and simplify vercel config",
+    "is_private": true,
+    "repo_count": 3,
+    "grouped_repos": [
+      {
+        "name": "DEE",
+        "github_url": null,
+        "live_url": "https://dee-2027-tau.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "dee-IDE-",
+        "github_url": null,
+        "live_url": "https://dee-phi-five.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "harish-IDE",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Truck Black Box",
+    "category": "IoT",
+    "featured": true,
+    "repo": "black-box",
+    "problem": "Older BS3/BS4 trucks lack built-in diagnostics",
+    "solution": "ESP32 black box firmware with a web sensor dashboard over USB serial",
+    "highlights": [
+      "ESP32",
+      "Sensors",
+      "Fault alerts"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "black-box-for-truck"
+    ],
+    "live_links": [
+      {
+        "label": "black-box",
+        "url": "https://black-box-seven-gamma.vercel.app"
+      }
+    ],
+    "flow": [
+      "Truck sensors",
+      "ESP32",
+      "USB serial",
+      "Web dashboard"
+    ],
+    "languages": [
+      "TypeScript",
+      "C++"
+    ],
+    "topics": [],
+    "readme_summary": "h",
+    "readme_bullets": [],
+    "key_files": [
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/TopBar.tsx",
+      "src/components/SensorCard.tsx",
+      "src/components/LimitsModal.tsx",
+      "src/components/CockpitStrip.tsx",
+      "src/components/StatusBanner.tsx",
+      "src/components/UsbHelpModal.tsx"
+    ],
+    "file_count": 33,
+    "commit_count": 6,
+    "latest_push": "2026-10-12",
+    "latest_commit": "feat: improve serial stability and sensor fault logic",
+    "is_private": true,
+    "repo_count": 2,
+    "grouped_repos": [
+      {
+        "name": "black-box",
+        "github_url": null,
+        "live_url": "https://black-box-seven-gamma.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "black-box-for-truck",
+        "github_url": "https://github.com/harishharih932-stack/black-box-for-truck",
+        "live_url": null,
+        "language": "C++",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "CHRONOS-X Early Warning",
+    "category": "IoT",
+    "featured": true,
+    "repo": "cronus-black-box-",
+    "problem": "Fixed temperature alarms can ring too late",
+    "solution": "Simulated prototype that watches cooling flow to warn and shut down early",
+    "highlights": [
+      "Early warning",
+      "Research prototype"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/cronus-black-box-",
+    "merged_repos": [],
+    "live_links": [],
+    "flow": [
+      "Cooling data",
+      "Sensor check",
+      "Warning",
+      "Safe shutdown (simulated)"
+    ],
+    "languages": [
+      "C++"
+    ],
+    "topics": [],
+    "readme_summary": "Catching the catastrophe before it happens. An early-warning and auto-shutdown system for reactor cooling failures, built as a software proof-of-concept, with an ESP32-S3 \"black box\" for the edge.",
+    "readme_bullets": [
+      "150-sensor catalog and scan-tool style menu on an ST7735 display",
+      "Black-box recording to LittleFS (data before and after an incident), fault log that survives power loss",
+      "Telegram alerts, WiFi dashboard, buzzer",
+      "Data input over USB/UART/WiFi from a fake ECU (a laptop or Raspberry Pi Pico sending D,v0,v1,... lines)",
+      "Validated on our own simulator only; plant parameters are assumptions.",
+      "The shutdown happens after the alert, so the real safety margin (about 22 min) is shorter than the alert lead time (about 29 min)."
+    ],
+    "key_files": [
+      "truck_black_box_v5_1.ino",
+      "chronos_x_final.py"
+    ],
+    "file_count": 4,
+    "commit_count": 1,
+    "latest_push": "2026-10-31",
+    "latest_commit": "Add files via upload",
+    "is_private": false,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "cronus-black-box-",
+        "github_url": "https://github.com/harishharih932-stack/cronus-black-box-",
+        "live_url": null,
+        "language": "C++",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "Women Safety AI",
+    "category": "Apps",
+    "featured": true,
+    "repo": "app-fixer",
+    "problem": "Calling for help can be hard in an emergency",
+    "solution": "Android app with SOS alerts, location sharing and Telegram integration",
+    "highlights": [
+      "Android",
+      "Kotlin",
+      "SOS"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "permission-fixer",
+      "bug-fix-fiesta",
+      "sefty",
+      "safty-tool",
+      "cmd-apk-express"
+    ],
+    "live_links": [],
+    "flow": [
+      "SOS trigger",
+      "Android app",
+      "Location",
+      "Telegram alert"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "This is a complete, ready-to-build Android APK for Women Safety AI. Everything is included: Frontend: React app (Lovable) — UI, components, logic, Telegram integration",
+    "readme_bullets": [
+      "Node.js 18+ (for npm)",
+      "Java 17+ (for Android build)",
+      "Android SDK (API 34)",
+      "Git (to push to GitHub)",
+      "Gradle 8.2.0 (auto-installed via Android SDK)",
+      "Complete React app with TanStack Router"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 23,
+    "latest_push": "2026-07-17",
+    "latest_commit": "Fixed input focus & back-btn",
+    "is_private": true,
+    "repo_count": 6,
+    "grouped_repos": [
+      {
+        "name": "app-fixer",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "permission-fixer",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "bug-fix-fiesta",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "sefty",
+        "github_url": "https://github.com/harishharih932-stack/sefty",
+        "live_url": null,
+        "language": "TypeScript",
+        "private": false
+      },
+      {
+        "name": "safty-tool",
+        "github_url": "https://github.com/harishharih932-stack/safty-tool",
+        "live_url": null,
+        "language": "TypeScript",
+        "private": false
+      },
+      {
+        "name": "cmd-apk-express",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "CareSaathi",
+    "category": "Apps",
+    "featured": true,
+    "repo": "companion-tunes",
+    "problem": "Elderly patients need company and quick help",
+    "solution": "Companion app with music, chat, meditation scheduling and SOS",
+    "highlights": [
+      "Elderly care",
+      "SOS"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "care-shathi",
+      "care-companion",
+      "build-it-together-50347b08",
+      "med-stream-vision"
+    ],
+    "live_links": [
+      {
+        "label": "companion-tunes",
+        "url": "https://companion-tunes.vercel.app"
+      }
+    ],
+    "flow": [
+      "Patient",
+      "Mobile app",
+      "Music, chat, meditation",
+      "SOS alert"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "A warm, mobile-first companion app for elderly patients. Music, a caring chat companion, meditation scheduling, and SOS emergency alerts — all in one app. Live preview: opens straight into the Home tab with your language mix.",
+    "readme_bullets": [
+      "Endless mix on Home tuned to the languages you pick (Hindi, English, Tamil, Telugu, Malayalam, Kannada, Bangla, Marathi, Gujarati, Urdu, Bhojpuri, Punjabi).",
+      "Moods tab with big mood tiles and 100+ songs per mood.",
+      "Search with voice input on every relevant tab.",
+      "Now Playing screen (tap the mini-player) — full view with big art, like, save, download, seek bar, and a scrollable \"From the album\" list.",
+      "Like and Save any track — synced to localStorage.",
+      "Most played auto-tracks your listening and surfaces top songs."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 15,
+    "latest_push": "2026-07-31",
+    "latest_commit": "Add project README",
+    "is_private": true,
+    "repo_count": 5,
+    "grouped_repos": [
+      {
+        "name": "companion-tunes",
+        "github_url": null,
+        "live_url": "https://companion-tunes.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "care-companion",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "med-stream-vision",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "SlideForge",
+    "category": "Productivity",
+    "featured": true,
+    "repo": "slide-forge-",
+    "problem": "Making slides needs installed software",
+    "solution": "Browser presentation editor that exports real PowerPoint (.pptx) files",
+    "highlights": [
+      "Browser editor",
+      "PPT"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "slide-forge-",
+        "url": "https://slide-forge-seven.vercel.app"
+      }
+    ],
+    "flow": [
+      "Browser",
+      "Edit slides",
+      "Export PPTX"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "SlideForge is a professional, browser-based presentation editor engineered to look, feel, and function like Microsoft PowerPoint (Office 365 web). Everything runs client-side with no account or sign-in required. 2. High-Fidelity PPTX Parser & Exporter",
+    "readme_bullets": [
+      "Office 365 Ribbon:",
+      "File: Backstage view with New Presentation, Open PPTX / Project, Templates, Save As, and Export.",
+      "Design: 20+ Themes gallery with instant live preview, Slide Size (16:9 widescreen vs. 4:3 standard), AI Design Ideas panel.",
+      "Transitions: 30+ slide transition effects (Fade, Push, Wipe, Split, Zoom, Flip, Cube, Morph) with configurable timing and \"Apply To All\".",
+      "Animations: Entrance, Emphasis, and Exit animations for slide objects with trigger conditions and Animation Pane.",
+      "Slide Show: Start from beginning (F5), Start from current slide (Shift+F5), Presenter View with dual monitors, Hide/Unhide slides."
+    ],
+    "key_files": [
+      "server.ts",
+      "api/index.ts",
+      "src/services/pptxParser.ts",
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/ribbon/Ribbon.tsx",
+      "src/components/layout/TitleBar.tsx",
+      "src/components/layout/BottomBar.tsx"
+    ],
+    "file_count": 36,
+    "commit_count": 2,
+    "latest_push": "2026-10-20",
+    "latest_commit": "feat: initialize SlideForge project scaffold",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "slide-forge-",
+        "github_url": null,
+        "live_url": "https://slide-forge-seven.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "DocForge",
+    "category": "Productivity",
+    "featured": true,
+    "repo": "doc-forge-",
+    "problem": "Writing reports needs installed software",
+    "solution": "Browser document editor that exports to Word, PDF and other formats",
+    "highlights": [
+      "Document editor",
+      "Reports"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "doc-forge-",
+        "url": "https://doc-forge-swart.vercel.app"
+      }
+    ],
+    "flow": [
+      "Browser",
+      "Write and format",
+      "Export Word or PDF"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "1. Modern Word / Office 365 Interface 2. Full File Open / Save (.DOCX, PDF, HTML, Markdown, JSON)",
+    "readme_bullets": [
+      "Ribbon Tabs: File, Home, Insert, Draw, Design, Layout, References, Mailings, Review, View, Help with grouped icon tools, dropdowns, and collapsible chevron.",
+      "Page-Based Canvas: Renders actual paper pages (A4, Letter, Legal, A5) with customizable margins, page drop shadow, header/footer areas, page numbers, and footnote separator.",
+      "Rulers: Horizontal and vertical rulers with inch/cm increments, draggable indent guides, and margin indicators.",
+      "Export to .docx: Generates valid Open Office XML (.docx) archives compatible with desktop Microsoft Word, Google Docs, Apple Pages, and LibreOffice.",
+      "Export to PDF: Clean CSS @media print layout suppressing UI elements and printing pages with true margins and headers.",
+      "Export to HTML, Markdown (.md), Plain Text (.txt), and JSON Project (.json)."
+    ],
+    "key_files": [
+      "server.ts",
+      "api/gemini.ts",
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/layout/StatusBar.tsx",
+      "src/components/modals/HelpModal.tsx",
+      "src/components/panes/StylesPane.tsx",
+      "src/components/ribbon/RibbonBar.tsx"
+    ],
+    "file_count": 42,
+    "commit_count": 2,
+    "latest_push": "2026-10-21",
+    "latest_commit": "feat: initialize DocForge project structure",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "doc-forge-",
+        "github_url": null,
+        "live_url": "https://doc-forge-swart.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "TalentRank AI",
+    "category": "AI",
+    "featured": true,
+    "repo": "RESUME-analyser-bot-",
+    "problem": "Screening many resumes takes time",
+    "solution": "Ranks and compares resumes using Groq AI, with a local fallback",
+    "highlights": [
+      "Resume ranking",
+      "Groq"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/RESUME-analyser-bot-",
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "RESUME-analyser-bot-",
+        "url": "https://resume-analyser-bot.vercel.app"
+      }
+    ],
+    "flow": [
+      "Resumes",
+      "AI analysis",
+      "Ranking",
+      "Compare"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "ai powered resume analyser ",
+    "readme_bullets": [],
+    "key_files": [
+      "src/lib/parsers/pdfParser.ts",
+      "src/lib/parsers/docxParser.ts",
+      "src/lib/parsers/resumeExtractor.ts",
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/chat/ChatTab.tsx",
+      "src/components/common/Header.tsx",
+      "src/components/common/Sidebar.tsx"
+    ],
+    "file_count": 40,
+    "commit_count": 2,
+    "latest_push": "2026-10-08",
+    "latest_commit": "feat: scaffold TalentRank AI project structure",
+    "is_private": false,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "RESUME-analyser-bot-",
+        "github_url": "https://github.com/harishharih932-stack/RESUME-analyser-bot-",
+        "live_url": "https://resume-analyser-bot.vercel.app",
+        "language": "TypeScript",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "GroqEdit Pro",
+    "category": "AI",
+    "featured": true,
+    "repo": "Edit-",
+    "problem": "Adding captions to video is slow",
+    "solution": "Video editor with styled captions and offline Whisper support",
+    "highlights": [
+      "Captions",
+      "Whisper"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "Edit-",
+        "url": "https://editing-com.vercel.app"
+      }
+    ],
+    "flow": [
+      "Video",
+      "Speech to text",
+      "Styled captions",
+      "Edited video"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Vedio editing software ",
+    "readme_bullets": [],
+    "key_files": [
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/Toast.tsx",
+      "src/components/DeployModal.tsx",
+      "src/components/ExportModal.tsx",
+      "src/components/VideoCanvas.tsx",
+      "src/components/SettingsModal.tsx",
+      "src/components/TimelineTrack.tsx"
+    ],
+    "file_count": 26,
+    "commit_count": 3,
+    "latest_push": "2026-12-16",
+    "latest_commit": "feat: enhance caption styling engine and offline whisper support",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "Edit-",
+        "github_url": null,
+        "live_url": "https://editing-com.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Roopantar Image Styling",
+    "category": "AI",
+    "featured": true,
+    "repo": "harisg-image-dev-lab",
+    "problem": "Styling tools often change a person's face",
+    "solution": "AI photo styling studio designed to keep the face consistent",
+    "highlights": [
+      "InstantID",
+      "Replicate"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "harisg-image-dev-lab",
+        "url": "https://harisg-image-dev-lab.vercel.app"
+      }
+    ],
+    "flow": [
+      "Photo",
+      "Choose style",
+      "AI model",
+      "Styled photo"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Roopantar — Apple-style AI image styling studio with 100% face-locked transformations (Replicate InstantID). Professional, Cinematic, Traditional, Anime &amp; Funny styles. Bilingual EN/HI. Built with React + Supabase.",
+    "readme_bullets": [],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 4,
+    "latest_push": "2026-06-29",
+    "latest_commit": "Add files via upload",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "harisg-image-dev-lab",
+        "github_url": null,
+        "live_url": "https://harisg-image-dev-lab.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "IndiHost",
+    "category": "Developer Tools",
+    "featured": true,
+    "repo": "india-host-",
+    "problem": "Students need a simple place to store and deploy code",
+    "solution": "Code repository app that publishes static sites on a shareable live URL",
+    "highlights": [
+      "Hosting",
+      "Supabase"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/india-host-",
+    "merged_repos": [
+      "home-auth-check",
+      "india-host",
+      "header-fix",
+      "clear-path-navigation",
+      "subspace-deploy-ai",
+      "indihost-deploy-view",
+      "refresh-and-share",
+      "hosting-",
+      "code-compression-hub",
+      "contribution-tracker",
+      "indihost-compressed-code",
+      "project-hug",
+      "project-hub",
+      "code-weaver",
+      "build-again",
+      "byte-shrink-host",
+      "codevault-cloud",
+      "indias-deploying-site"
+    ],
+    "live_links": [
+      {
+        "label": "india-host-",
+        "url": "https://india-host-xi.vercel.app"
+      },
+      {
+        "label": "home-auth-check",
+        "url": "https://home-auth-check.vercel.app"
+      }
+    ],
+    "flow": [
+      "Upload files",
+      "Repository",
+      "Publish static site",
+      "Live URL"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Bhai, credits phir khatam ho gaye — jo hua hai wo saved hai. Exact status: Pata chala ki pichhli session ka kaam project me tha hi nahi (template default tha) — uploaded archive se sab restore kar diya: src/styles.css, src/lib/{data,microxerox,vault}.ts, src/hooks/useAuth.tsx, aur saare components (Logo, ConsoleOutput, ContributionGrid, FileTree, UploadDropzone, RepositoriesTab, DeployTab, ProfileTab).",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/routes/api/public/v1/deploy.ts",
+      "src/routes/api/public/live.$slug.$.tsx",
+      "src/integrations/supabase/client.server.ts",
+      "src/routes/index.tsx",
+      "src/components/Logo.tsx",
+      "src/components/FileTree.tsx",
+      "src/components/AppHeader.tsx"
+    ],
+    "file_count": 712,
+    "commit_count": 83,
+    "latest_push": "2026-09-30",
+    "latest_commit": "Groq auto-connect fix kiya",
+    "is_private": false,
+    "repo_count": 19,
+    "grouped_repos": [
+      {
+        "name": "india-host-",
+        "github_url": "https://github.com/harishharih932-stack/india-host-",
+        "live_url": "https://india-host-xi.vercel.app",
+        "language": "TypeScript",
+        "private": false
+      },
+      {
+        "name": "home-auth-check",
+        "github_url": null,
+        "live_url": "https://home-auth-check.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "header-fix",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "clear-path-navigation",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "subspace-deploy-ai",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "indihost-deploy-view",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "refresh-and-share",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "code-compression-hub",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "contribution-tracker",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "indihost-compressed-code",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "project-hug",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "project-hub",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "code-weaver",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "build-again",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "byte-shrink-host",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "codevault-cloud",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "indias-deploying-site",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Harish Tunes",
+    "category": "Apps",
+    "featured": true,
+    "repo": "my-music-hub",
+    "problem": "Music, practice and notes live in separate apps",
+    "solution": "Mobile-first music app with streaming, ringtone trim and library",
+    "highlights": [
+      "Music",
+      "Mobile first"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "saavn-music-streamer"
+    ],
+    "live_links": [
+      {
+        "label": "my-music-hub",
+        "url": "https://my-music-hub-sigma.vercel.app"
+      }
+    ],
+    "flow": [
+      "Search song",
+      "Play",
+      "Library and ringtone"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "A colorful, mobile-first music app built by Harish. Stream full songs, sing along, trim ringtones, edit reels, keep a personal library, and set travel-friendly queues with a sleep alarm — all in one app. Live preview: opens straight into the Home tab with your language mix.",
+    "readme_bullets": [
+      "Endless mix on Home tuned to the languages you pick (Hindi, English, Tamil, Telugu, Malayalam, Kannada, Bangla, Marathi, Gujarati, Urdu, Bhojpuri, Punjabi).",
+      "Moods tab with big mood tiles and 100+ songs per mood.",
+      "Trending tab with hot charts.",
+      "Search with voice input on every relevant tab.",
+      "Now Playing screen (tap the mini-player) — Spotify-style full view with big art, like, save, trim shortcut, download, seek bar, and a scrollable \"From the album\" list.",
+      "Like and Save any track — synced to localStorage."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 10,
+    "latest_push": "2026-07-23",
+    "latest_commit": "Fixed back button behavior",
+    "is_private": true,
+    "repo_count": 2,
+    "grouped_repos": [
+      {
+        "name": "my-music-hub",
+        "github_url": null,
+        "live_url": "https://my-music-hub-sigma.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "saavn-music-streamer",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Shahi Shamiyana Booking",
+    "category": "Business",
+    "featured": false,
+    "repo": "pendals-",
+    "problem": "Tent booking is handled manually",
+    "solution": "Customer booking portal with an owner dashboard",
+    "highlights": [
+      "Booking",
+      "Admin dashboard"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "admin"
+    ],
+    "live_links": [
+      {
+        "label": "pendals-",
+        "url": "https://pendals.vercel.app"
+      },
+      {
+        "label": "admin",
+        "url": "https://admin-sepia-six-76.vercel.app"
+      }
+    ],
+    "flow": [
+      "Customer picks design",
+      "Booking",
+      "Database",
+      "Owner dashboard"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Shahi Shamiyana & Tent House (शाही शामियाना एवं टेंट हाउस) Dual Web Application System: Customer Booking Portal & Real-time Owner Dashboard",
+    "readme_bullets": [
+      "Target Audience: Prospective brides, grooms, families, and corporate event planners.",
+      "Dynamic Shop Branding: Reads business name, owner name, address, and working hours live from Supabase settings.",
+      "Hero Slider: Royal Indian wedding aesthetic with high-impact pandal imagery.",
+      "Stats Strip: Verified metrics (1,250+ Events, 28+ Years, 40+ Configurations).",
+      "Design Detail Modal: High-res gallery, capacity, dimensions, and included equipment checklist.",
+      "How It Works: 4-phase event staging protocol."
+    ],
+    "key_files": [
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/customer/Hero.tsx",
+      "src/components/common/SqlModal.tsx",
+      "src/components/customer/Footer.tsx",
+      "src/components/customer/Navbar.tsx",
+      "src/components/admin/AdminLogin.tsx",
+      "src/components/admin/OrdersView.tsx"
+    ],
+    "file_count": 75,
+    "commit_count": 5,
+    "latest_push": "2026-10-21",
+    "latest_commit": "feat(orders): implement customer booking modal",
+    "is_private": true,
+    "repo_count": 2,
+    "grouped_repos": [
+      {
+        "name": "pendals-",
+        "github_url": null,
+        "live_url": "https://pendals.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "admin",
+        "github_url": null,
+        "live_url": "https://admin-sepia-six-76.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Xerox Print Shop",
+    "category": "Business",
+    "featured": false,
+    "repo": "xerox-web",
+    "problem": "Print shop queues waste time",
+    "solution": "Customers upload files online and the shop manages print orders",
+    "highlights": [
+      "Online printing",
+      "PDF preview"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "xerox-web",
+        "url": "https://xerox-web-three.vercel.app"
+      }
+    ],
+    "flow": [
+      "Upload file",
+      "Preview",
+      "Shop dashboard",
+      "Print"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "automatic xerox printing website ",
+    "readme_bullets": [],
+    "key_files": [
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/CustomerPage.tsx",
+      "src/components/PrintStandee.tsx",
+      "src/components/ShopDashboard.tsx",
+      "src/components/WordDocViewer.tsx",
+      "src/components/PdfCanvasViewer.tsx",
+      "src/components/FilePreviewModal.tsx"
+    ],
+    "file_count": 24,
+    "commit_count": 3,
+    "latest_push": "2026-11-12",
+    "latest_commit": "feat: add support for DOCX file preview and printing",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "xerox-web",
+        "github_url": null,
+        "live_url": "https://xerox-web-three.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "INKHOUSE Studio Store",
+    "category": "Business",
+    "featured": false,
+    "repo": "orderly-studio",
+    "problem": "A tattoo studio needs to sell products online",
+    "solution": "Storefront with ordering, tracking and owner view",
+    "highlights": [
+      "E-commerce",
+      "Order tracking"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "seamless-deployment-setup",
+      "tattoo-galaxy-ks-",
+      "smooth-access-pal",
+      "lovable-login-solutions",
+      "project-helper-hub",
+      "launchpad-express",
+      "tato-king-",
+      "studio-settings-hub",
+      "chat-buddy-settings",
+      "tattoo-gizmo-studio",
+      "studio-showcase",
+      "tato-products-showcase",
+      "inkhouse-orders-69642c2b",
+      "inkhouse-orders"
+    ],
+    "live_links": [
+      {
+        "label": "orderly-studio",
+        "url": "https://orderly-studio-alpha.vercel.app"
+      },
+      {
+        "label": "seamless-deployment-setup",
+        "url": "https://seamless-deployment-setup.vercel.app"
+      },
+      {
+        "label": "tattoo-galaxy-ks-",
+        "url": "https://tattoo-galaxy-ks.vercel.app"
+      },
+      {
+        "label": "smooth-access-pal",
+        "url": "https://smooth-access-pal.vercel.app"
+      },
+      {
+        "label": "project-helper-hub",
+        "url": "https://project-helper-hub.vercel.app"
+      },
+      {
+        "label": "launchpad-express",
+        "url": "https://launchpad-express-five.vercel.app"
+      }
+    ],
+    "flow": [
+      "Browse",
+      "Order",
+      "Database",
+      "Owner view"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Bhai, credits phir khatam ho gaye — kaam yahin ruk gaya. Baaki (untested): site ko chalu kar ke check karna, email login on karna, aur PhonePe payment screen ek baar aaj ke code ke saath try karna — ye verify nahi ho paya. Credits aane par yahi se continue kar sakte hain; agla prompt aap ye dijiye:",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/integrations/supabase/client.server.ts",
+      "src/routes/index.tsx",
+      "src/components/BuyFlow.tsx",
+      "src/components/AccountNav.tsx",
+      "src/components/SiteFooter.tsx",
+      "src/components/SiteHeader.tsx",
+      "src/start.ts"
+    ],
+    "file_count": 1428,
+    "commit_count": 58,
+    "latest_push": "2026-09-17",
+    "latest_commit": "Google login hata diya",
+    "is_private": true,
+    "repo_count": 15,
+    "grouped_repos": [
+      {
+        "name": "orderly-studio",
+        "github_url": null,
+        "live_url": "https://orderly-studio-alpha.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "seamless-deployment-setup",
+        "github_url": null,
+        "live_url": "https://seamless-deployment-setup.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "tattoo-galaxy-ks-",
+        "github_url": "https://github.com/harishharih932-stack/tattoo-galaxy-ks-",
+        "live_url": "https://tattoo-galaxy-ks.vercel.app",
+        "language": "TypeScript",
+        "private": false
+      },
+      {
+        "name": "smooth-access-pal",
+        "github_url": null,
+        "live_url": "https://smooth-access-pal.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "lovable-login-solutions",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "project-helper-hub",
+        "github_url": null,
+        "live_url": "https://project-helper-hub.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "launchpad-express",
+        "github_url": null,
+        "live_url": "https://launchpad-express-five.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "tato-king-",
+        "github_url": "https://github.com/harishharih932-stack/tato-king-",
+        "live_url": null,
+        "language": "TypeScript",
+        "private": false
+      },
+      {
+        "name": "studio-settings-hub",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "chat-buddy-settings",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "tattoo-gizmo-studio",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "studio-showcase",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "tato-products-showcase",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "inkhouse-orders-69642c2b",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Auto Parts Navigator",
+    "category": "Business",
+    "featured": false,
+    "repo": "hairsh-automotive-catlog",
+    "problem": "Finding the right spare part is slow",
+    "solution": "Visual parts lookup with inventory and billing",
+    "highlights": [
+      "Inventory",
+      "Billing"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "hairsh-automotive-catlog",
+        "url": "https://hairsh-automotive-catlog.vercel.app"
+      }
+    ],
+    "flow": [
+      "Visual catalogue",
+      "Find part",
+      "Bill"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "️ Smart Auto Parts Navigator & Advanced Billing Solution A high-performance, professional-grade visual parts lookup and inventory management system engineered specifically for heavy-duty automotive workshops and spare parts distribution hubs. This system bridges the gap between complex engineering assembly diagrams and real-time point-of-sale operations.",
+    "readme_bullets": [
+      "Zero-Latency Selection: Instant part identification by clicking numeric markers on high-resolution assembly drawings.",
+      "Dynamic Feedback UI: Real-time visual confirmation (checkmarks and highlight pulses) when components are added to the transaction.",
+      "Item Number Quick-Add: High-speed lookup using simple item indices (e.g., searching \"72\" instantly centers and adds the Input Shaft).",
+      "OEM Part Number Tracking: Full support for professional 8-digit and 10-digit OEM part identifiers with partial-string matching.",
+      "Intelligent Fallback Logic: Multi-layered search algorithms that automatically switch between numeric indices and alphanumeric Part IDs based on input patterns.",
+      "Automated Tax & Total Calculation: Instantaneous financial computation with localized currency formatting (₹ INR)."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-02",
+    "latest_commit": "Add files via upload",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "hairsh-automotive-catlog",
+        "github_url": null,
+        "live_url": "https://hairsh-automotive-catlog.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Paid Folder Store",
+    "category": "Business",
+    "featured": false,
+    "repo": "folder-buy",
+    "problem": "Selling files needs payment checks",
+    "solution": "Folder store with payment screenshot verification",
+    "highlights": [
+      "OCR",
+      "Admin portal"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "folder-buy",
+        "url": "https://folder-buy.vercel.app"
+      }
+    ],
+    "flow": [
+      "Payment screenshot",
+      "OCR check",
+      "Folder access"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "mkjhgfds",
+    "readme_bullets": [],
+    "key_files": [
+      "server.ts",
+      "api/admin.ts",
+      "api/config.ts",
+      "api/verify.ts",
+      "api/_lib/storage.ts",
+      "api/_lib/verifier.ts",
+      "api/review-status.ts",
+      "src/server/storage.ts"
+    ],
+    "file_count": 31,
+    "commit_count": 3,
+    "latest_push": "2026-10-08",
+    "latest_commit": "refactor: migrate backend modules to api/_lib",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "folder-buy",
+        "github_url": null,
+        "live_url": "https://folder-buy.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Prescription to Bill",
+    "category": "AI",
+    "featured": false,
+    "repo": "insight-engine",
+    "problem": "Reading prescriptions and billing by hand causes mistakes",
+    "solution": "Scans a prescription and prepares the pharmacy bill",
+    "highlights": [
+      "Prescription scan",
+      "Billing"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "inspo-hub-app",
+      "photo-connect-now",
+      "prescription-perfect",
+      "rx-bill-master",
+      "prescription-bill-wizard"
+    ],
+    "live_links": [
+      {
+        "label": "insight-engine",
+        "url": "https://insight-engine-xi.vercel.app"
+      },
+      {
+        "label": "rx-bill-master",
+        "url": "https://rx-bill-master.vercel.app"
+      },
+      {
+        "label": "prescription-bill-wizard",
+        "url": "https://prescription-bill-wizard.vercel.app"
+      }
+    ],
+    "flow": [
+      "Prescription photo",
+      "AI reading",
+      "Medicine list",
+      "Bill"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "bahi dek e ise identify nahi kar rha aur gorq ke alava lovable se bi anlyse kar sakthe wisa option bi rak Continue developing this project in the Lovable editor.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 30,
+    "latest_push": "2026-08-11",
+    "latest_commit": "QR ko public site pe lock kiya",
+    "is_private": true,
+    "repo_count": 6,
+    "grouped_repos": [
+      {
+        "name": "insight-engine",
+        "github_url": null,
+        "live_url": "https://insight-engine-xi.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "inspo-hub-app",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "photo-connect-now",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "prescription-perfect",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "rx-bill-master",
+        "github_url": null,
+        "live_url": "https://rx-bill-master.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "prescription-bill-wizard",
+        "github_url": null,
+        "live_url": "https://prescription-bill-wizard.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Local AI Pharmacy Billing",
+    "category": "AI",
+    "featured": false,
+    "repo": "PharmaVision-Ollama-Bill",
+    "problem": "Billing data may need to stay on the computer",
+    "solution": "Desktop billing app using a local Ollama model",
+    "highlights": [
+      "Ollama",
+      "Python"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/PharmaVision-Ollama-Bill",
+    "merged_repos": [],
+    "live_links": [],
+    "languages": [
+      "Python"
+    ],
+    "topics": [],
+    "readme_summary": "AI Pharmacy Bill Generator v2 (Local Ollama) Professional Desktop application for automated pharmacy billing using Local AI.",
+    "readme_bullets": [
+      "Modern UI: Dark navy branding, split layout, professional tables.",
+      "Privacy First: Runs 100% locally via Ollama. No data leaks.",
+      "Webcam & File Support: Capture from camera or upload JPG/PNG.",
+      "Settings Tab: Configure Hospital Name, API URL, and AI Model.",
+      "Auto-Extraction: AI reads handwritten prescriptions and fills the bill.",
+      "Professional PDF: Generates clean hospital-branded PDF bills."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-06-26",
+    "latest_commit": "Optimization and Refactoring part 20",
+    "is_private": false,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "PharmaVision-Ollama-Bill",
+        "github_url": "https://github.com/harishharih932-stack/PharmaVision-Ollama-Bill",
+        "live_url": null,
+        "language": "Python",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "MediScan Report Analyzer",
+    "category": "Healthcare",
+    "featured": false,
+    "repo": "medical-lab-report-analyser-web",
+    "problem": "Lab reports are hard to understand",
+    "solution": "AI explains medical lab reports",
+    "highlights": [
+      "Lab reports",
+      "AI"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/medical-lab-report-analyser-web",
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "medical-lab-report-analyser-web",
+        "url": "https://medical-lab-report-analyser-web.vercel.app"
+      }
+    ],
+    "languages": [
+      "HTML"
+    ],
+    "topics": [],
+    "readme_summary": "MediScan - AI Medical Lab Report Analyzer MediScan is a modern web application designed to help people understand their medical lab reports (Blood tests, Urine tests, X-rays, etc.) in simple, plain English.",
+    "readme_bullets": [
+      "AI-Powered Analysis using Google Gemini 2.0 Flash",
+      "Plain-English summaries of complex medical reports",
+      "Identification of normal and abnormal values",
+      "Possible health conditions with explanations",
+      "Personalized recommendations and next steps",
+      "Multi-format support (JPG, PNG, PDF)"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-06-24",
+    "latest_commit": "Add files via upload",
+    "is_private": false,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "medical-lab-report-analyser-web",
+        "github_url": "https://github.com/harishharih932-stack/medical-lab-report-analyser-web",
+        "live_url": "https://medical-lab-report-analyser-web.vercel.app",
+        "language": "HTML",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "MedDispense IoT Showcase",
+    "category": "Healthcare",
+    "featured": false,
+    "repo": "meedicine-dispenser",
+    "problem": "A dispenser idea is hard to explain on paper",
+    "solution": "Interactive 3D presentation of a medicine dispenser",
+    "highlights": [
+      "3D",
+      "Hackathon"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/meedicine-dispenser",
+    "merged_repos": [
+      "medicine-dispenseor-portfolio"
+    ],
+    "live_links": [
+      {
+        "label": "meedicine-dispenser",
+        "url": "https://meedicine-dispenser.vercel.app"
+      },
+      {
+        "label": "medicine-dispenseor-portfolio",
+        "url": "https://medicine-dispenseor-portfolio.vercel.app"
+      }
+    ],
+    "languages": [
+      "HTML"
+    ],
+    "topics": [],
+    "readme_summary": "MedDispense IoT — Healthcare Hackathon Explainer & 3D Interactive Showcase An interactive, offline-capable 3D presentation website built for a healthcare hackathon.",
+    "readme_bullets": [
+      "Stationary 10-Compartment Base Plate: 10 radial storage channels.",
+      "Rotating Yellow Arm & Chute: Base servo rotates arm over selected channel; push servo nudges single pill down chute.",
+      "Dual IR Optical Verification: Sensor #1 at chute exit (~20ms interrupt response); Sensor #2 at receiving tray (10-minute missed-dose countdown).",
+      "AI Bill Extraction: Groq / Gemini Vision LLM parsing pharmacy bills into JSON schedules with human confirmation.",
+      "Emergency Alert Pipeline: MediaPipe pose distress tracking & ESP panic remote sending photos + 10s video clips via Telegram.",
+      "HTML5 / Vanilla CSS (Pure White Backdrop, Glassmorphism Cards)"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 7,
+    "latest_push": "2026-07-28",
+    "latest_commit": "Rebuild presentation content end-to-end for Grand Finale jury round (Doctor & Investor deck) with slide UI, NVIDIA Jetso",
+    "is_private": false,
+    "repo_count": 2,
+    "grouped_repos": [
+      {
+        "name": "meedicine-dispenser",
+        "github_url": "https://github.com/harishharih932-stack/meedicine-dispenser",
+        "live_url": "https://meedicine-dispenser.vercel.app",
+        "language": "HTML",
+        "private": false
+      },
+      {
+        "name": "medicine-dispenseor-portfolio",
+        "github_url": "https://github.com/harishharih932-stack/medicine-dispenseor-portfolio",
+        "live_url": "https://medicine-dispenseor-portfolio.vercel.app",
+        "language": "HTML",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "BioSense LOC",
+    "category": "Healthcare",
+    "featured": false,
+    "repo": "bio-sence--lab",
+    "problem": "Biosensor results are hard to interpret",
+    "solution": "Dashboard for a simulated lab-on-a-chip pathogen test",
+    "highlights": [
+      "Simulation",
+      "Biosensor"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/bio-sence--lab",
+    "merged_repos": [
+      "microfluidics-mastery",
+      "clean-site-pack"
+    ],
+    "live_links": [
+      {
+        "label": "bio-sence--lab",
+        "url": "https://bio-sence-lab.vercel.app"
+      },
+      {
+        "label": "microfluidics-mastery",
+        "url": "https://microfluidics-mastery.vercel.app"
+      },
+      {
+        "label": "clean-site-pack",
+        "url": "https://clean-site-pack.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "BioSense LOC — Photonic Biosensor Diagnostic System BioSense LOC is a state-of-the-art Lab-on-a-Chip (LOC) multiplexed pathogen detection platform. It leverages integrated photonics and microfluidics to identify up to 10 pathogens simultaneously in under 15 minutes.",
+    "readme_bullets": [
+      "Frontend: React + TanStack Router (Clinical UI)",
+      "Charts: Recharts (Binding Kinetics & Spectrum)",
+      "Langmuir Adsorption Logic: $θ(t) = (kC) / (1 + kC) * (1 - e^{-(kC + kd)t})$",
+      "AI Rejection: Exponential Moving Average (EMA) to filter mechanical spikes."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 15,
+    "latest_push": "2026-07-04",
+    "latest_commit": "Fixed chart types with any",
+    "is_private": false,
+    "repo_count": 3,
+    "grouped_repos": [
+      {
+        "name": "bio-sence--lab",
+        "github_url": "https://github.com/harishharih932-stack/bio-sence--lab",
+        "live_url": "https://bio-sence-lab.vercel.app",
+        "language": "TypeScript",
+        "private": false
+      },
+      {
+        "name": "microfluidics-mastery",
+        "github_url": null,
+        "live_url": "https://microfluidics-mastery.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "clean-site-pack",
+        "github_url": null,
+        "live_url": "https://clean-site-pack.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Photonic Sensor Predictor",
+    "category": "Healthcare",
+    "featured": false,
+    "repo": "viral-scout-ai",
+    "problem": "Pressure must be estimated from wavelength shift",
+    "solution": "Physics-informed prediction with validation views",
+    "highlights": [
+      "Prediction",
+      "Validation"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "biosensor-insight",
+      "biosensor-insights",
+      "ML-MODEL-",
+      "build-hub",
+      "pressure-map-fix",
+      "wave-to-map-vision"
+    ],
+    "live_links": [
+      {
+        "label": "viral-scout-ai",
+        "url": "https://viral-scout-ai-pearl.vercel.app"
+      },
+      {
+        "label": "ML-MODEL-",
+        "url": "https://ml-model-tau.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "I'm uploading a zip of an existing React/Vite app (AuraPhC — \"AI-Assisted Inverse Pressure Prediction\"). It currently maps a cumulative wavelength shift (μm) →",
+    "readme_bullets": [
+      "SensorInputPanel: input label \"Wavelength Shift (nm) from Normal baseline\",",
+      "PressureMetricCard → rename to something like \"Predicted RI / Detected",
+      "CalculationBreakdown: same tanh forward-pass breakdown, but final value is",
+      "ValidationGrid/ValidationChart: predicted RI vs reference RI at each of",
+      "AIInsightCard / groqClient.ts: change the system prompt from \"hydrogen",
+      "Header, page title, meta description, and footer: change from \"Inverse"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 31,
+    "latest_push": "2026-08-26",
+    "latest_commit": "Add files via upload",
+    "is_private": true,
+    "repo_count": 7,
+    "grouped_repos": [
+      {
+        "name": "viral-scout-ai",
+        "github_url": null,
+        "live_url": "https://viral-scout-ai-pearl.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "biosensor-insight",
+        "github_url": "https://github.com/harishharih932-stack/biosensor-insight",
+        "live_url": null,
+        "language": "TypeScript",
+        "private": false
+      },
+      {
+        "name": "biosensor-insights",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "ML-MODEL-",
+        "github_url": "https://github.com/harishharih932-stack/ML-MODEL-",
+        "live_url": "https://ml-model-tau.vercel.app",
+        "language": "TypeScript",
+        "private": false
+      },
+      {
+        "name": "build-hub",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "pressure-map-fix",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "wave-to-map-vision",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "AspirePrep Interview Practice",
+    "category": "AI",
+    "featured": false,
+    "repo": "interview",
+    "problem": "Students lack interview practice",
+    "solution": "Question practice with session summaries",
+    "highlights": [
+      "Interview prep",
+      "Groq"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "H",
+    "readme_bullets": [],
+    "key_files": [
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/Toast.tsx",
+      "src/components/Navbar.tsx",
+      "src/pages/PracticePage.tsx",
+      "src/pages/SettingsPage.tsx",
+      "src/components/ResultCard.tsx",
+      "src/components/StatsCards.tsx"
+    ],
+    "file_count": 33,
+    "commit_count": 2,
+    "latest_push": "2026-11-05",
+    "latest_commit": "feat: initialize AspirePrep project structure",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "interview",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Study Spark",
+    "category": "AI",
+    "featured": false,
+    "repo": "notes-s-simplifier-",
+    "problem": "Class notes are long and messy",
+    "solution": "AI notes organiser and study platform",
+    "highlights": [
+      "Study notes",
+      "AI"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "study-spark"
+    ],
+    "live_links": [
+      {
+        "label": "notes-s-simplifier-",
+        "url": "https://notes-s-simplifier.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Act as a Full-Stack Product Architect and Lead AI Engineer. I have a disruptive SaaS idea for an AI-powered Student Notes Optimizer & Study Platform. I want to build a highly responsive, attractive web application that solves student burnout caused by long, boring, textbook-heavy lecture notes. Here is the complete product breakdown, feature set, and UI/UX requirements. Analyze this and give me a complete technical implementation plan, database schema, and frontend UI component structure.",
+    "readme_bullets": [
+      "Problem: Students give up studying because professor/lecture notes are packed with massive blocks of unwanted theory, complex English, and zero visual appeal.",
+      "Teacher Mode vs. Exam Mode Toggle:",
+      "*Teacher Mode:* Keeps standard keywords and slightly structured definitions so students don't lose marks in subjective exams.",
+      "*Exam Mode:* Instantly collapses the same topic into rapid-fire bullet points and quick-revision flashcards for last-minute cramming.",
+      "Auto Flowcharts & Block Diagrams: The platform must automatically convert dry paragraphs into colorful block diagrams, visual flowcharts, and comparison tables.",
+      "Dual Theme Support: Seamless toggle between a beautiful, high-contrast Dark Mode (for late-night study sessions) and a clean, aesthetic Light Mode."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 10,
+    "latest_push": "2026-08-13",
+    "latest_commit": "refactor: clean up legacy modules and add supporting components",
+    "is_private": true,
+    "repo_count": 2,
+    "grouped_repos": [
+      {
+        "name": "notes-s-simplifier-",
+        "github_url": null,
+        "live_url": "https://notes-s-simplifier.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "study-spark",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Nicolas Bug Bunting",
+    "category": "AI",
+    "featured": false,
+    "repo": "nicolas-bug-bunting",
+    "problem": "Beginners struggle to understand errors",
+    "solution": "AI code analysis with error explanations",
+    "highlights": [
+      "Debugging",
+      "AI"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "nicolas-bug-bunting",
+        "url": "https://nicolas-bug-bunting.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "AI-powered code analysis platform. Paste code, get deep error stories, time travel debug, mood detection, cloud cost impact & live sandbox testing. Powered by Groq AI. Friendly, story-driven explanations for every bug.",
+    "readme_bullets": [
+      "Story-driven Debugging: AI tells you a story of how the bug happened.",
+      "Time Travel Debug: Understand the Past, Now, and Future of your code.",
+      "Live Sandbox: Test your JS/Python fixes instantly in the browser.",
+      "Cloud Cost Analysis: See the real-world dollar impact of your code.",
+      "Environmental Impact: Measure the carbon footprint of your scripts.",
+      "Framework: React + Vite"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-06-28",
+    "latest_commit": "Enhance README with project details and features",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "nicolas-bug-bunting",
+        "github_url": null,
+        "live_url": "https://nicolas-bug-bunting.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "ISRO Infrared Colorization",
+    "category": "AI",
+    "featured": false,
+    "repo": "Nicolas-TIR-Final-Submission",
+    "problem": "Infrared images are hard to read",
+    "solution": "Colorizes and enhances infrared images (Bharatiya Antariksh Hackathon 2026)",
+    "highlights": [
+      "Image processing",
+      "Hackathon"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/Nicolas-TIR-Final-Submission",
+    "merged_repos": [
+      "-Nicolas-TIR-Intelligence"
+    ],
+    "live_links": [
+      {
+        "label": "Nicolas-TIR-Final-Submission",
+        "url": "https://nicolas-tir-final-submission.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "PS10 — Infrared Image Colorization and Enhancement This project addresses the ISRO PS10 challenge: converting single-channel Thermal Infrared (TIR) imagery from Landsat-9 (200m resolution) into Super-resolved (100m) and Colorized RGB imagery for improved object interpretation.",
+    "readme_bullets": [
+      "Deterministic Pipeline: Physics-informed math model (Percentile Stretch + 8-Anchor LUT + Unsharp Masking).",
+      "2× Super-Resolution: Upsampling 200m TIR to 100m for sharper detail.",
+      "AI Enhancement: Optional Gemini AI integration for photorealistic visual refinement.",
+      "Earth Intelligence: Live interpretation panels for Urban Heat, Pollution (AQI Proxy), and Hazard Alerts.",
+      "In-browser Compute: Runs entirely in the client-side browser using TypeScript and Pyodide.",
+      "Frontend: React + Vite + Tailwind CSS"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 7,
+    "latest_push": "2026-06-25",
+    "latest_commit": "FINAL STABLE LOGIC: Fixed JSX errors and integrated ISRO Validation Simulator",
+    "is_private": false,
+    "repo_count": 2,
+    "grouped_repos": [
+      {
+        "name": "Nicolas-TIR-Final-Submission",
+        "github_url": "https://github.com/harishharih932-stack/Nicolas-TIR-Final-Submission",
+        "live_url": "https://nicolas-tir-final-submission.vercel.app",
+        "language": "TypeScript",
+        "private": false
+      },
+      {
+        "name": "-Nicolas-TIR-Intelligence",
+        "github_url": "https://github.com/harishharih932-stack/-Nicolas-TIR-Intelligence",
+        "live_url": null,
+        "language": "TypeScript",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "SENTINEL Security Camera",
+    "category": "AI",
+    "featured": false,
+    "repo": "pose-genie",
+    "problem": "Cameras record but do not warn",
+    "solution": "Browser camera that detects threats and alerts on Telegram",
+    "highlights": [
+      "MediaPipe",
+      "Telegram"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "A browser-based re-imagining of the SENTINEL security system: real-time threat detection using MediaPipe pose + hand tracking, with instant",
+    "readme_bullets": [
+      "Live pose detection using MediaPipe Tasks Vision (runs on-device)",
+      "Punch detection — two independent methods:",
+      "Arm-above-shoulder over N frames",
+      "Closed-fist gesture over N frames",
+      "Threat meter — 0–100 score based on aggression signals",
+      "Panic button and voice command (\"help\") for silent alarms"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-09",
+    "latest_commit": "Correct typo in README.md",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "pose-genie",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "FaceTrace Face Matching Demo",
+    "category": "AI",
+    "featured": false,
+    "repo": "faceguard-pro-43d0b0d9",
+    "problem": "Searching photo records by hand is slow",
+    "solution": "Hackathon-style face matching demo",
+    "highlights": [
+      "Face recognition",
+      "Demo"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "faceguard-pro"
+    ],
+    "live_links": [
+      {
+        "label": "faceguard-pro-43d0b0d9",
+        "url": "https://faceguard-pro-43d0b0d9.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Build a web application called \"FaceTrace - Criminal Identification System\" for a police detective use case. A criminal database contains photos of history-sheeters/repeat offenders. Security cameras at a political campaign gathering captured photos of people present. The app must match faces from the gathering photos against the criminal database to flag potential suspects.",
+    "readme_bullets": [
+      "Upload/add criminal records: photo, name, ID number, crime history, threat level",
+      "Store records in a table view with search/filter",
+      "Bulk upload option (multiple photos + CSV metadata)",
+      "Upload photos captured from security cameras (multiple images, batch upload)",
+      "Tag each photo with camera location and timestamp",
+      "Gallery view of all uploaded gathering photos"
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/integrations/supabase/client.server.ts",
+      "src/routes/index.tsx",
+      "src/components/AppShell.tsx",
+      "src/components/SignedImage.tsx",
+      "src/start.ts",
+      "src/router.tsx",
+      "vite.config.ts"
+    ],
+    "file_count": 91,
+    "commit_count": 5,
+    "latest_push": "2026-09-05",
+    "latest_commit": "Add project README",
+    "is_private": true,
+    "repo_count": 2,
+    "grouped_repos": [
+      {
+        "name": "faceguard-pro",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "DataRecover AI",
+    "category": "AI",
+    "featured": false,
+    "repo": "remix-of-data-sentinel",
+    "problem": "Recovered evidence is hard to organise",
+    "solution": "Hackathon demo for data recovery and evidence summaries",
+    "highlights": [
+      "Cybersecurity",
+      "Demo"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "evidence-guardian",
+      "remix-of-remix-of-data-sentinel"
+    ],
+    "live_links": [],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "DO NOT add any login, signup, or authentication. No login page at all — this is a single-page demo tool, fully open, no user accounts. KEY ENGINEERING OBJECTIVES (design the whole app around these 4 goals — this is literally what the hackathon problem statement is judging us on):",
+    "readme_bullets": [
+      "Top: a small lock/shield icon + app name \"DataRecover AI\"",
+      "One short line under it explaining what it does in plain words (e.g. \"Reconstruct and verify damaged digital evidence with AI-assisted analysis\")",
+      "Below that: the upload area, centered, simple",
+      "User uploads a text/code file (.txt, .js, .md, .py, etc.)",
+      "A \"Simulate Corruption\" button that deletes/overwrites a random chunk (10-40%) of the file content, so we can demo recovery live",
+      "Show the corrupted file content clearly, with the corrupted section visually highlighted (e.g. red/strikethrough block) before recovery starts"
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/lib/recovery.server.ts",
+      "src/lib/ai-run-id.server.ts",
+      "src/integrations/supabase/client.server.ts",
+      "src/routes/index.tsx",
+      "src/start.ts",
+      "src/router.tsx",
+      "vite.config.ts"
+    ],
+    "file_count": 260,
+    "commit_count": 15,
+    "latest_push": "2026-09-25",
+    "latest_commit": "Add project README",
+    "is_private": true,
+    "repo_count": 3,
+    "grouped_repos": [
+      {
+        "name": "remix-of-data-sentinel",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "evidence-guardian",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "remix-of-remix-of-data-sentinel",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Voice Attendance",
+    "category": "AI",
+    "featured": false,
+    "repo": "mce-ece-attendance",
+    "problem": "Roll call takes class time",
+    "solution": "Voice-based attendance for an ECE class",
+    "highlights": [
+      "Voice AI",
+      "Attendance"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/mce-ece-attendance",
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "mce-ece-attendance",
+        "url": "https://mce-ece-attendance.vercel.app"
+      }
+    ],
+    "languages": [
+      "JavaScript"
+    ],
+    "topics": [],
+    "readme_summary": "Malnad College of Engineering — ECE Department — 2024–28 Batch AI-powered voice attendance system using Groq Whisper for speech-to-text and Microsoft Neerja for high-speed voice calling. Designed for fast, accurate, and automated classroom attendance.",
+    "readme_bullets": [
+      "Super Fast Calling: Optimized at 1.9x speed (Mangaluru style) for quick rolls.",
+      "️ AI Voice Recognition: Uses whisper-large-v3-turbo to detect \"Present\", \"Yes\", \"Haan\", etc.",
+      "AI Headcount: Takes a classroom photo to detect proxies by comparing student count with attendance.",
+      "Telegram Integration: Automatically sends a detailed report to the teacher's Telegram.",
+      "Excel Export: Download attendance records as CSV for official records.",
+      "Noise Suppression: Smart filtering to ignore background noise and computer echo."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-06-30",
+    "latest_commit": "Add files via upload",
+    "is_private": false,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "mce-ece-attendance",
+        "github_url": "https://github.com/harishharih932-stack/mce-ece-attendance",
+        "live_url": "https://mce-ece-attendance.vercel.app",
+        "language": "JavaScript",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "Photo Attendance",
+    "category": "AI",
+    "featured": false,
+    "repo": "attendance-system",
+    "problem": "Manual attendance is slow",
+    "solution": "Attendance using student photo capture",
+    "highlights": [
+      "Camera",
+      "Classroom"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "attendance-system",
+        "url": "https://attendance-system-alpha-one.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "i want to add a 100 students themself  you dont give students name and photo upload for 1 students is 5 and photo capture automatically by camera per hour 2 times Continue developing this project in the Lovable editor.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-08-14",
+    "latest_commit": "Add files via upload",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "attendance-system",
+        "github_url": null,
+        "live_url": "https://attendance-system-alpha-one.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Authentic Scan",
+    "category": "AI",
+    "featured": false,
+    "repo": "authentic-scan",
+    "problem": "Buyers cannot easily check skin care items",
+    "solution": "Analyses product photos and barcodes",
+    "highlights": [
+      "Product scan",
+      "AI"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "authentic-scan",
+        "url": "https://authentic-scan-tau.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "bahi ab muje ek web app banana hai jisa ki sirf skin care items kaphoto dek ke pura clearly observe karke bar code sab analyse karke e 100% fake ya orginal ohh pata karna hai kise kare wisa website banana  hai ek white baground wala Continue developing this project in the Lovable editor.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-30",
+    "latest_commit": "Vercel ke liye data flow fix kiya",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "authentic-scan",
+        "github_url": null,
+        "live_url": "https://authentic-scan-tau.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Kannada Caption Buddy",
+    "category": "AI",
+    "featured": false,
+    "repo": "kannada-caption-buddy",
+    "problem": "Kannada video captioning is tedious",
+    "solution": "Creates and burns in captions",
+    "highlights": [
+      "Kannada",
+      "Captions"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Continue developing this project in the Lovable editor. Prefer working locally? You need Node.js and npm — install with nvm.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-08-22",
+    "latest_commit": "Add project README",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "kannada-caption-buddy",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Circuit Maker",
+    "category": "AI",
+    "featured": false,
+    "repo": "harish-circuit-maker",
+    "problem": "Drawing circuits from an idea takes time",
+    "solution": "Generates circuit diagrams with AI help",
+    "highlights": [
+      "Circuits",
+      "Groq"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "circuit-genius-builder",
+      "harish-circuit-studio"
+    ],
+    "live_links": [
+      {
+        "label": "harish-circuit-maker",
+        "url": "https://harish-circuit-maker.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "",
+    "readme_bullets": [],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 12,
+    "latest_push": "2026-07-15",
+    "latest_commit": "Added Groq model settings",
+    "is_private": true,
+    "repo_count": 3,
+    "grouped_repos": [
+      {
+        "name": "harish-circuit-maker",
+        "github_url": null,
+        "live_url": "https://harish-circuit-maker.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "circuit-genius-builder",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "harish-circuit-studio",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "SD Card Data Recovery",
+    "category": "IoT",
+    "featured": false,
+    "repo": "-data-recovery-inteligent-sd-card-",
+    "problem": "Data on SD cards can be lost",
+    "solution": "ESP32 recovery program with a desktop GUI",
+    "highlights": [
+      "ESP32",
+      "Python"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/-data-recovery-inteligent-sd-card-",
+    "merged_repos": [],
+    "live_links": [],
+    "languages": [
+      "Python"
+    ],
+    "topics": [],
+    "readme_summary": "",
+    "readme_bullets": [],
+    "key_files": [
+      "esp32_recovery_1.ino",
+      "thonny_guifor bit.py"
+    ],
+    "file_count": 2,
+    "commit_count": 1,
+    "latest_push": "2026-09-25",
+    "latest_commit": "Add files via upload",
+    "is_private": false,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "-data-recovery-inteligent-sd-card-",
+        "github_url": "https://github.com/harishharih932-stack/-data-recovery-inteligent-sd-card-",
+        "live_url": null,
+        "language": "Python",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "PEARL Lossless Wireless Coding",
+    "category": "IoT",
+    "featured": false,
+    "repo": "narrow-cast-band-width-more-data-transfer-",
+    "problem": "Wireless links have limited bandwidth",
+    "solution": "Rice-coding compression between NodeMCU and ESP32",
+    "highlights": [
+      "Lossless",
+      "Compression"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/narrow-cast-band-width-more-data-transfer-",
+    "merged_repos": [
+      "read-me-builder"
+    ],
+    "live_links": [],
+    "flow": [
+      "NodeMCU",
+      "Rice encoder",
+      "WiFi",
+      "ESP32 decoder"
+    ],
+    "languages": [
+      "C++"
+    ],
+    "topics": [],
+    "readme_summary": "Wireless Equation Codec (NodeMCU → WiFi → ESP32) A tiny end-to-end demo of lossless signal compression over a wireless link.",
+    "readme_bullets": [
+      "System diagram — how the three pieces connect",
+      "Block lifecycle — one block, start to finish",
+      "How the compression works — the 6 steps",
+      "Packet layout — every byte on the air",
+      "Rice coding worked example — one sample, bit by bit",
+      "Setup and Troubleshooting"
+    ],
+    "key_files": [
+      "firmware/esp32_rx_wifi_decoder.ino",
+      "firmware/nodemcu_tx_wifi_encoder.ino",
+      "tools/serial_visualizer.py",
+      "firmware/rice_encoder.h"
+    ],
+    "file_count": 12,
+    "commit_count": 6,
+    "latest_push": "2026-09-17",
+    "latest_commit": "Add files via upload",
+    "is_private": false,
+    "repo_count": 2,
+    "grouped_repos": [
+      {
+        "name": "narrow-cast-band-width-more-data-transfer-",
+        "github_url": "https://github.com/harishharih932-stack/narrow-cast-band-width-more-data-transfer-",
+        "live_url": null,
+        "language": "C++",
+        "private": false
+      },
+      {
+        "name": "read-me-builder",
+        "github_url": null,
+        "live_url": null,
+        "language": "C++",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "PEEK Mechanism Designer",
+    "category": "Engineering",
+    "featured": false,
+    "repo": "snap-fit-assembly-system",
+    "problem": "Mechanical parts need checking before printing",
+    "solution": "Parametric 3D parts with STL viewer and interference checks",
+    "highlights": [
+      "CAD",
+      "STL"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "load-bearer",
+      "assembly-fixer",
+      "secure-interlock-upgrade",
+      "perfect-fit-assembly",
+      "gear-alignment-fix-4008edb6",
+      "gear-rescue",
+      "precision-pill-dispenser",
+      "gear-alignment-fix",
+      "precise-part-pusher",
+      "precision-dispenser",
+      "precision-parts-fix",
+      "pill-perfect-drive",
+      "pill-dispenser-design",
+      "peek-plate-heat-sink"
+    ],
+    "live_links": [
+      {
+        "label": "snap-fit-assembly-system",
+        "url": "https://snap-fit-assembly-system.vercel.app"
+      },
+      {
+        "label": "assembly-fixer",
+        "url": "https://assembly-fixer.vercel.app"
+      },
+      {
+        "label": "precision-pill-dispenser",
+        "url": "https://precision-pill-dispenser.vercel.app"
+      },
+      {
+        "label": "pill-perfect-drive",
+        "url": "https://pill-perfect-drive.vercel.app"
+      }
+    ],
+    "flow": [
+      "Dimensions",
+      "3D parts",
+      "Interference check",
+      "STL"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "build a CAED model of black colur PEEK  plastic like a palte then a haet sink like the width between fin is 1 cm and hieht of fin is 1 cm and 20*20 plate i want 20 fins bahi jo real caed model ohh directly 3d print lar sake Continue developing this project in the Lovable editor.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 70,
+    "latest_push": "2026-08-06",
+    "latest_commit": "Tail support short & mid-span added",
+    "is_private": true,
+    "repo_count": 15,
+    "grouped_repos": [
+      {
+        "name": "snap-fit-assembly-system",
+        "github_url": null,
+        "live_url": "https://snap-fit-assembly-system.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "load-bearer",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "assembly-fixer",
+        "github_url": null,
+        "live_url": "https://assembly-fixer.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "secure-interlock-upgrade",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "perfect-fit-assembly",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "gear-alignment-fix-4008edb6",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "gear-rescue",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "precision-pill-dispenser",
+        "github_url": null,
+        "live_url": "https://precision-pill-dispenser.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "precise-part-pusher",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "precision-dispenser",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "precision-parts-fix",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "pill-perfect-drive",
+        "github_url": null,
+        "live_url": "https://pill-perfect-drive.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "pill-dispenser-design",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "peek-plate-heat-sink",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "CipherFrame",
+    "category": "Security",
+    "featured": false,
+    "repo": "stegnographyic-tool",
+    "problem": "Private messages can be read easily",
+    "solution": "Encrypts text or documents and hides them inside photos",
+    "highlights": [
+      "Steganography",
+      "Encryption"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "stegnographyic-tool",
+        "url": "https://stegnographyic-tool.vercel.app"
+      }
+    ],
+    "flow": [
+      "Message",
+      "Encrypt",
+      "Hide in photo",
+      "Share"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "CipherFrame — Hide Messages & Documents Inside Photos A privacy-first steganography tool that runs entirely in your browser. Encrypt a secret text message or any document (PDF, Word, RTF, Excel, PowerPoint, TXT, and more) with a password, then embed it into an ordinary image. The receiver uploads the same image, enters the password, and gets the exact original content back — same name, same format, same bytes.",
+    "readme_bullets": [
+      "Hide a text message inside a PNG, JPG, or WebP image.",
+      "Hide any document inside a photo — PDF, DOC/DOCX, RTF, ODT, TXT, MD, CSV, XLS/XLSX, PPT/PPTX, and others.",
+      "Password-protect the hidden content with AES encryption before embedding it.",
+      "Reveal the content later by uploading the image and entering the password.",
+      "Restore files exactly as they were — original filename, MIME type, and every byte preserved.",
+      "AES encryption: your content is encrypted with a password before it touches the image pixels."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-21",
+    "latest_commit": "Add files via upload",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "stegnographyic-tool",
+        "github_url": null,
+        "live_url": "https://stegnographyic-tool.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Data Encryption Engine",
+    "category": "Security",
+    "featured": false,
+    "repo": "-data-encryption-engine-",
+    "problem": "Files need protection before sharing",
+    "solution": "Browser encryption tool with tests",
+    "highlights": [
+      "Encryption",
+      "Tested"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/-data-encryption-engine-",
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "-data-encryption-engine-",
+        "url": "https://data-encryption-engine.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules. Currently, two official plugins are available:",
+    "readme_bullets": [
+      "@vitejs/plugin-react uses Oxc",
+      "@vitejs/plugin-react-swc uses SWC"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 1,
+    "latest_push": "2026-08-25",
+    "latest_commit": "Initial-Commit",
+    "is_private": false,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "-data-encryption-engine-",
+        "github_url": "https://github.com/harishharih932-stack/-data-encryption-engine-",
+        "live_url": "https://data-encryption-engine.vercel.app",
+        "language": "TypeScript",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "Air Drive",
+    "category": "Games",
+    "featured": false,
+    "repo": "CAR-game-",
+    "problem": "Racing games need a keyboard or controller",
+    "solution": "Webcam hand-gesture racing game",
+    "highlights": [
+      "Gesture control",
+      "Webcam"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "CAR--game-",
+      "realistic-car-sim"
+    ],
+    "live_links": [
+      {
+        "label": "CAR-game-",
+        "url": "https://car-game-nine-rosy.vercel.app"
+      },
+      {
+        "label": "CAR--game-",
+        "url": "https://car-game-uyfh.vercel.app"
+      }
+    ],
+    "flow": [
+      "Webcam",
+      "Hand tracking",
+      "Car controls",
+      "Game"
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Air Drive - Webcam Gesture Controlled Racing Game ️ Air Drive is a high-fidelity, browser-based pseudo-3D retro-arcade racing game styled with a premium Cyberpunk/Synthwave aesthetic. Instead of a keyboard or gamepad, you control the vehicle entirely using webcam hand gestures powered by the client-side MediaPipe Hands machine learning model.",
+    "readme_bullets": [
+      "Acceleration / Gas (Open Palm): Extend 3 or 4 fingers. The engine revs and the car accelerates forward.",
+      "Braking / Deceleration (Closed Fist): Close your hand into a fist (curling your fingers below your knuckles). The brake lights glow red and the car slows down rapidly.",
+      "Coasting (Relaxed Hand): Keep 2 fingers extended. The car will coast, decelerating slowly due to engine drag.",
+      "Loss of Control Safe-Brake: If your hand is not detected for more than 1 second, the dashboard will flash a warning overlay (️ SHOW HAND) and auto-engage the emergency brakes.",
+      "Pseudo-3D Projection Engine: A classic arcade road rendering system (OutRun-style) with curved roads, hills, and scaling traffic vehicles.",
+      "Dynamic Visual Effects:"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 10,
+    "latest_push": "2026-07-21",
+    "latest_commit": "Add files via upload",
+    "is_private": true,
+    "repo_count": 3,
+    "grouped_repos": [
+      {
+        "name": "CAR-game-",
+        "github_url": null,
+        "live_url": "https://car-game-nine-rosy.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "realistic-car-sim",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Fruit Slash",
+    "category": "Games",
+    "featured": false,
+    "repo": "fruit-ninja-splash",
+    "problem": "Touch games need a screen tap",
+    "solution": "Fruit slicing game with hand tracking line",
+    "highlights": [
+      "Hand tracking"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "",
+    "readme_bullets": [],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-16",
+    "latest_commit": "Haath ki blade line add kiya",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "fruit-ninja-splash",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "PathFinder DSA Lab",
+    "category": "Learning",
+    "featured": false,
+    "repo": "path-finder-",
+    "problem": "Search algorithms are hard to picture",
+    "solution": "Visualises Dijkstra, BFS and A*",
+    "highlights": [
+      "DSA",
+      "Visualiser"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/path-finder-",
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "path-finder-",
+        "url": "https://path-finder-eight-psi.vercel.app"
+      }
+    ],
+    "flow": [
+      "Draw grid",
+      "Pick algorithm",
+      "Animated path"
+    ],
+    "languages": [
+      "HTML"
+    ],
+    "topics": [],
+    "readme_summary": "A pathfinding visualizer that shows Dijkstra's algorithm, BFS, and A\\* exploring a grid in real time and drawing the shortest path they find. Built to demonstrate",
+    "readme_bullets": [
+      "visited: every node in the order it was explored",
+      "path: the reconstructed shortest path (empty if unreachable)",
+      "Add weighted terrain (e.g. \"mud\" cells that cost more to cross) to make",
+      "Add Greedy Best-First Search to compare against A*.",
+      "Add diagonal movement (8-directional) as a toggle.",
+      "Persist mazes with a \"save/load\" button using localStorage-free server-side storage."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-13",
+    "latest_commit": "Add files via upload",
+    "is_private": false,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "path-finder-",
+        "github_url": "https://github.com/harishharih932-stack/path-finder-",
+        "live_url": "https://path-finder-eight-psi.vercel.app",
+        "language": "HTML",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "RefractoLab",
+    "category": "Learning",
+    "featured": false,
+    "repo": "refractive-explorer",
+    "problem": "Optics concepts feel abstract",
+    "solution": "Interactive refractive index analyzer",
+    "highlights": [
+      "Optics",
+      "Charts"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "RefractoLab is an interactive optics tool. Type in any refractive index (n) and it instantly computes real physics values — nothing is hardcoded — plus finds",
+    "readme_bullets": [
+      "Live physics engine (src/lib/optics.ts) — for any refractive index n (1–5):",
+      "Speed of light in the medium: v = c / n",
+      "Critical angle for total internal reflection: θc = arcsin(1 / n)",
+      "Reflectance at normal incidence (Fresnel): R = ((n − 1) / (n + 1))²",
+      "Wavelength inside the medium at a reference wavelength",
+      "Material database — 20 real materials (vacuum → rutile) with the closest"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-11",
+    "latest_commit": "RefractoLab theme & README",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "refractive-explorer",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Offline Bluetooth Chat",
+    "category": "Apps",
+    "featured": false,
+    "repo": "blu-chat-all",
+    "problem": "Messaging fails without network",
+    "solution": "Bluetooth-based chat with voice",
+    "highlights": [
+      "Offline",
+      "Bluetooth"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Continue developing this project in the Lovable editor. Prefer working locally? You need Node.js and npm — install with nvm.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-31",
+    "latest_commit": "Add project README",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "blu-chat-all",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Habit Compass",
+    "category": "Apps",
+    "featured": false,
+    "repo": "habit-compass-a6301763",
+    "problem": "Habits are easy to lose track of",
+    "solution": "Goal and habit tracker with progress charts",
+    "highlights": [
+      "Tracking",
+      "Charts"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "habitly-home",
+      "habit-compass-plus",
+      "habit-compass-ed3154e3",
+      "habit-compass"
+    ],
+    "live_links": [
+      {
+        "label": "habit-compass-a6301763",
+        "url": "https://habit-compass-a6301763.vercel.app"
+      },
+      {
+        "label": "habitly-home",
+        "url": "https://habitly-home.vercel.app"
+      },
+      {
+        "label": "habit-compass",
+        "url": "https://habit-compass-pink.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Build a \"Goal Tracker\" web app — a habit/goal tracking dashboard styled like a clean analytics tool (daily progress bar chart, weekly checkbox grid, overall completion donut, top habits list). 1. habits: id, user_id, name, emoji/icon (optional), target_type (daily/weekly), target_value (e.g. 5x/week), created_at",
+    "readme_bullets": [
+      "Use Supabase Auth (email + password only).",
+      "Disable email confirmation entirely in Supabase Auth settings — user signs up and is logged in immediately, no verification email, no OTP.",
+      "Simple login/signup form, nothing else required at signup.",
+      "Users must be able to add, edit, delete, and reorder their own habits — no hardcoded habit list.",
+      "Each habit's daily target and tracking type is user-defined (checkbox-based or numeric goal like \"steps: 8000\").",
+      "Weekly grid view where each cell is directly clickable/editable (check/uncheck, or type a number) — like a spreadsheet, not a static form."
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/integrations/supabase/client.server.ts",
+      "src/routes/index.tsx",
+      "src/components/AppShell.tsx",
+      "src/components/RequireAuth.tsx",
+      "src/components/dashboard/Charts.tsx",
+      "src/components/dashboard/WeeklyGrid.tsx",
+      "src/components/dashboard/AnalysisPanel.tsx"
+    ],
+    "file_count": 307,
+    "commit_count": 15,
+    "latest_push": "2026-09-22",
+    "latest_commit": "chore(supabase): update default config and improve auth error handling",
+    "is_private": true,
+    "repo_count": 5,
+    "grouped_repos": [
+      {
+        "name": "habit-compass-a6301763",
+        "github_url": null,
+        "live_url": "https://habit-compass-a6301763.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "habitly-home",
+        "github_url": null,
+        "live_url": "https://habitly-home.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "habit-compass-plus",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Focus Workspace",
+    "category": "Apps",
+    "featured": false,
+    "repo": "Harish-focous-workspace-",
+    "problem": "Too many tabs break focus",
+    "solution": "Tasks, links, timer and notes on one page",
+    "highlights": [
+      "Kanban",
+      "Timer"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/Harish-focous-workspace-",
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "Harish-focous-workspace-",
+        "url": "https://harish-focous-workspace.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "> Kanban tasks, saved links, a focus timer, and quick notes — organized on a single, quiet white canvas. Modern work is fragmented across dozens of tabs — links, todo apps, note apps,",
+    "readme_bullets": [
+      "Pure white background (#ffffff) with a quiet neutral palette",
+      "Inter for UI, Instrument Serif for display headlines",
+      "Enterprise-grade minimal aesthetic — zero visual noise",
+      "TanStack Start v1 (React 19 + Vite 7, SSR-ready)",
+      "Tailwind CSS v4 (CSS-first @theme tokens in src/styles.css)",
+      "TanStack Router file-based routing (src/routes/)"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-09",
+    "latest_commit": "Added package-lock.json",
+    "is_private": false,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "Harish-focous-workspace-",
+        "github_url": "https://github.com/harishharih932-stack/Harish-focous-workspace-",
+        "live_url": "https://harish-focous-workspace.vercel.app",
+        "language": "TypeScript",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "Magazine Maker",
+    "category": "Apps",
+    "featured": false,
+    "repo": "harish-magpei-web",
+    "problem": "Making a memory magazine is hard",
+    "solution": "Builds magazine-style PDFs with photos",
+    "highlights": [
+      "PDF",
+      "Templates"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "harish-magpei-web",
+        "url": "https://harish-magpei-web.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "A  website  whre we can create a magzine pdf for our loved once",
+    "readme_bullets": [],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-08",
+    "latest_commit": "Add files via upload",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "harish-magpei-web",
+        "github_url": null,
+        "live_url": "https://harish-magpei-web.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Stock Trend Predictor",
+    "category": "Apps",
+    "featured": false,
+    "repo": "Harish-stock-predictor",
+    "problem": "Reading indicators by hand is slow",
+    "solution": "Trend view using Moving Average, RSI and MACD",
+    "highlights": [
+      "Finance",
+      "Regression"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "Harish-stock-predictor",
+        "url": "https://harish-stock-predictor.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "AI-powered stock trend predictor using technical indicators (Moving Averages, RSI, MACD) with linear regression forecasting — built with FastAPI + vanilla JS, deployed on Vercel. Supports both US and Indian (NSE) stocks.",
+    "readme_bullets": [],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-14",
+    "latest_commit": "Add files via upload",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "Harish-stock-predictor",
+        "github_url": null,
+        "live_url": "https://harish-stock-predictor.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "GitHub Vault",
+    "category": "Developer Tools",
+    "featured": false,
+    "repo": "GITHUB",
+    "problem": "Collecting many repos' details is tedious",
+    "solution": "Bundles repo metadata, READMEs and commits into one file",
+    "highlights": [
+      "GitHub API"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "GITHUB",
+        "url": "https://github-ten-wheat.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "J",
+    "readme_bullets": [],
+    "key_files": [
+      "server.ts",
+      "api/index.ts",
+      "server/app.ts",
+      "server/oauthHelpers.ts",
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/Sidebar.tsx",
+      "src/components/RepoList.tsx"
+    ],
+    "file_count": 25,
+    "commit_count": 3,
+    "latest_push": "2026-12-22",
+    "latest_commit": "feat(export): add export bundle view and API tree endpoint",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "GITHUB",
+        "github_url": null,
+        "live_url": "https://github-ten-wheat.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "CodeToExe",
+    "category": "Developer Tools",
+    "featured": false,
+    "repo": "code-companion",
+    "problem": "Sharing code as a runnable file is hard",
+    "solution": "Code-to-executable converter web app",
+    "highlights": [
+      "Converter",
+      "Jobs"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "code-companion",
+        "url": "https://code-companion-henna-one.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Build a web app called \"CodeToExe\" — a multi-language code-to-executable converter. NOTE: Actual code compilation will NOT happen inside this app — that runs on an external service I control. This app is only the frontend, auth, job tracking, and file storage layer. Just set up the webhook placeholder correctly so I can plug in my compile server later. bahi pura white baground hona so",
+    "readme_bullets": [
+      "Landing page explaining: upload code file → we compile it → download .exe",
+      "Auth (email/password + Google login) using Supabase Auth",
+      "Dashboard page for logged-in users showing their conversion jobs",
+      "Drag-and-drop file upload OR paste code in a code editor box (use a simple textarea or Monaco-style editor)",
+      "Language selector dropdown: Python, C++, JavaScript (Node.js), Java, Go — auto-detect from file extension if uploaded, but let user override",
+      "Optional: input fields for entry point filename, additional build flags"
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/integrations/supabase/client.server.ts",
+      "src/routes/api/public/hooks/cleanup-expired.ts",
+      "src/routes/index.tsx",
+      "src/components/JobList.tsx",
+      "src/components/SiteHeader.tsx",
+      "src/components/StatusBadge.tsx",
+      "src/start.ts"
+    ],
+    "file_count": 99,
+    "commit_count": 5,
+    "latest_push": "2026-09-03",
+    "latest_commit": "Fixed Google OAuth 404 on Vercel",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "code-companion",
+        "github_url": null,
+        "live_url": "https://code-companion-henna-one.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Fashion Designer Portfolio",
+    "category": "Client Work",
+    "featured": false,
+    "repo": "deekshitha-fashiondesigner",
+    "problem": "A designer needs to show and sell designs",
+    "solution": "Portfolio site with design selection and checkout drawer",
+    "highlights": [
+      "Client site"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "deekshitha-fashiondesigner",
+        "url": "https://deekshitha-fashiondesigner.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "x",
+    "readme_bullets": [],
+    "key_files": [
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/components/Navbar.tsx",
+      "src/components/MonogramD.tsx",
+      "src/components/MaskReveal.tsx",
+      "src/components/StoryScene.tsx",
+      "src/components/HeroSection.tsx",
+      "src/components/CustomCursor.tsx"
+    ],
+    "file_count": 31,
+    "commit_count": 5,
+    "latest_push": "2026-12-06",
+    "latest_commit": "feat: overhaul portfolio structure and components",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "deekshitha-fashiondesigner",
+        "github_url": null,
+        "live_url": "https://deekshitha-fashiondesigner.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Video Editor Portfolio",
+    "category": "Client Work",
+    "featured": false,
+    "repo": "febin-portfolio",
+    "problem": "A freelance editor needs to show work",
+    "solution": "Cinematic portfolio site",
+    "highlights": [
+      "Client site"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/febin-portfolio",
+    "merged_repos": [
+      "febin-portfolio_",
+      "febin-portfolio-"
+    ],
+    "live_links": [
+      {
+        "label": "febin-portfolio",
+        "url": "https://febin-portfolio.vercel.app"
+      },
+      {
+        "label": "febin-portfolio_",
+        "url": "https://febin-portfolio-y9ug.vercel.app"
+      },
+      {
+        "label": "febin-portfolio-",
+        "url": "https://febin-portfolio-nkaj.vercel.app"
+      }
+    ],
+    "languages": [
+      "CSS"
+    ],
+    "topics": [],
+    "readme_summary": "Febin Lawrence is a freelance video editor and post-production specialist based in India, with 3+ years of hands-on experience crafting compelling visual stories across multiple platforms and formats. With a sharp eye for pacing, rhythm, and cinematic aesthetics, Febin transforms raw footage into polished, emotionally resonant content — from fast-paced Instagram Reels to long-form YouTube edits, brand films, and high-converting ad creatives.",
+    "readme_bullets": [
+      "YouTube long-form and short-form editing",
+      "Brand films and ad creative production",
+      "Instagram Reels and TikTok content",
+      "️ Color grading and DaVinci Resolve workflows",
+      "Sound design and audio mixing",
+      "Delivering cinematic video edits for 30+ satisfied clients across YouTube, Instagram, brand films, and ad campaigns"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-08-08",
+    "latest_commit": "fix: delayed avatar voice by 2 seconds after loader finishes and starts video from frame 0",
+    "is_private": false,
+    "repo_count": 3,
+    "grouped_repos": [
+      {
+        "name": "febin-portfolio_",
+        "github_url": "https://github.com/harishharih932-stack/febin-portfolio_",
+        "live_url": "https://febin-portfolio-y9ug.vercel.app",
+        "language": "CSS",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "Spotify-style Music Player",
+    "category": "Apps",
+    "featured": false,
+    "repo": "Harish-spotify-clone",
+    "problem": "Wanting a simple music player without signup",
+    "solution": "Client-side streaming-style app with playlists and search",
+    "highlights": [
+      "React",
+      "Playlists"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/Harish-spotify-clone",
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "Harish-spotify-clone",
+        "url": "https://harish-spotify-clone.vercel.app"
+      }
+    ],
+    "languages": [
+      "JavaScript"
+    ],
+    "topics": [],
+    "readme_summary": "A Spotify-inspired music streaming web app, built with React, Vite, and Tailwind CSS. Fully client-side — no backend, no API keys, no signup required. > Cover art is generated in pure CSS from each track's genre instead of pulling stock photos, so the whole app runs with zero external assets.",
+    "readme_bullets": [
+      "Browse — genre-organized home feed + a recently-played rail",
+      "Search — live filtering by song or artist, plus genre chips",
+      "Player — play/pause, skip, shuffle, repeat, seek, volume, all with a simulated progress bar (see note below)",
+      "Playlists — create, rename, delete, add/remove songs",
+      "Liked Songs — one-tap heart to save any track",
+      "Persistence — playlists, likes, volume, and theme are saved to localStorage"
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-07-01",
+    "latest_commit": "Restored all features and fixed music search",
+    "is_private": false,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "Harish-spotify-clone",
+        "github_url": "https://github.com/harishharih932-stack/Harish-spotify-clone",
+        "live_url": "https://harish-spotify-clone.vercel.app",
+        "language": "JavaScript",
+        "private": false
+      }
+    ]
+  },
+  {
+    "title": "QR Care App",
+    "category": "Apps",
+    "featured": false,
+    "repo": "pure-canvas",
+    "problem": "Care details are hard to share quickly",
+    "solution": "QR-based care app with AI features",
+    "highlights": [
+      "QR",
+      "Care"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "pure-canvas",
+        "url": "https://pure-canvas-ivory.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "pura white baground hona hai claen ui with clean tabs Continue developing this project in the Lovable editor.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/integrations/supabase/client.server.ts",
+      "src/routes/index.tsx",
+      "src/components/qr-care-app.tsx",
+      "src/start.ts",
+      "src/router.tsx",
+      "vite.config.ts",
+      "components.json"
+    ],
+    "file_count": 92,
+    "commit_count": 5,
+    "latest_push": "2026-10-04",
+    "latest_commit": "App updated aur settings added",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "pure-canvas",
+        "github_url": null,
+        "live_url": "https://pure-canvas-ivory.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "EcoSwap Garden Hub",
+    "category": "Apps",
+    "featured": false,
+    "repo": "ecoswap-garden-hub",
+    "problem": "Local gardeners need a way to exchange plants",
+    "solution": "Single-page plant and gardening exchange site",
+    "highlights": [
+      "Community",
+      "Responsive"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "ecoswap-garden-hub",
+        "url": "https://ecoswap-garden-hub.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Create a modern, clean, and responsive single-page web application for \"EcoSwap\" – a local plant and gardening barter platform. Key Features & UI Layout to Implement:",
+    "readme_bullets": [
+      "Use a refreshing nature-inspired color palette (emerald greens, soft mint, earthy dark browns, and clean white backgrounds).",
+      "The design must be fully responsive, mobile-friendly, and highly scannable with clear visual hierarchy.",
+      "Include subtle functional animations for hover states and button clicks.",
+      "Step 1: List your extra plant/seeds.",
+      "Step 2: Browse local gardeners nearby.",
+      "Step 3: Chat and meetup to swap safely."
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/routes/index.tsx",
+      "src/start.ts",
+      "src/router.tsx",
+      "vite.config.ts",
+      "components.json",
+      "eslint.config.js",
+      "src/lib/utils.ts"
+    ],
+    "file_count": 72,
+    "commit_count": 5,
+    "latest_push": "2026-09-03",
+    "latest_commit": "Add project README",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "ecoswap-garden-hub",
+        "github_url": null,
+        "live_url": "https://ecoswap-garden-hub.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Compression Experiments",
+    "category": "Engineering",
+    "featured": false,
+    "repo": "byte-weaver",
+    "problem": "Large data takes space and bandwidth",
+    "solution": "Experiments with file compression and decoding",
+    "highlights": [
+      "Compression",
+      "Algorithms"
+    ],
+    "code_url": null,
+    "merged_repos": [
+      "sine-wave-stabilizer",
+      "maths-decode",
+      "compression-helper"
+    ],
+    "live_links": [
+      {
+        "label": "byte-weaver",
+        "url": "https://byte-weaver.vercel.app"
+      },
+      {
+        "label": "sine-wave-stabilizer",
+        "url": "https://sine-wave-stabilizer.vercel.app"
+      },
+      {
+        "label": "maths-decode",
+        "url": "https://maths-decode.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Act as an expert Python Developer specializing in file compression algorithms and mathematical data encoding. Your sole task is to provide clean, working Python code using the zlib and base64 libraries to encode (compress) and decode (decompress) any file type provided by the user.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [],
+    "file_count": 147,
+    "commit_count": 17,
+    "latest_push": "2026-08-28",
+    "latest_commit": "Stronger codec added",
+    "is_private": true,
+    "repo_count": 4,
+    "grouped_repos": [
+      {
+        "name": "byte-weaver",
+        "github_url": null,
+        "live_url": "https://byte-weaver.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "sine-wave-stabilizer",
+        "github_url": null,
+        "live_url": "https://sine-wave-stabilizer.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "maths-decode",
+        "github_url": null,
+        "live_url": "https://maths-decode.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "compression-helper",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Celebration Wish Websites",
+    "category": "Client Work",
+    "featured": false,
+    "repo": "birthady-wish-website-",
+    "problem": "A plain message feels ordinary",
+    "solution": "Animated birthday, teacher and festival greeting sites",
+    "highlights": [
+      "Animation",
+      "Mobile first"
+    ],
+    "code_url": "https://github.com/harishharih932-stack/birthady-wish-website-",
+    "merged_repos": [
+      "golden-wishes-for-ma-am",
+      "ganesha-s-golden-blessings",
+      "happy-ganesha-chaturthi-deekshitha-",
+      "birthday-wishes-hub"
+    ],
+    "live_links": [
+      {
+        "label": "birthady-wish-website-",
+        "url": "https://birthady-wish-website.vercel.app"
+      },
+      {
+        "label": "golden-wishes-for-ma-am",
+        "url": "https://golden-wishes-for-ma-am.vercel.app"
+      },
+      {
+        "label": "ganesha-s-golden-blessings",
+        "url": "https://ganesha-s-golden-blessings.vercel.app"
+      },
+      {
+        "label": "happy-ganesha-chaturthi-deekshitha-",
+        "url": "https://happy-ganesha-chaturthi-deekshitha.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "NO PHOTOS anywhere. Text, typography, ornaments, gradients and animations only. (Optional: leave one clean, easily replaceable \"photo frame\" component in the final tab that is hidden by default, so I can add one artistically edited photo later.) Continue developing this project in the Lovable editor.",
+    "readme_bullets": [
+      "Palette: blush pink, rose, soft white, champagne gold accents, deep plum text. Feminine and graceful, but classy and professional.",
+      "Fonts (Google Fonts): \"Great Vibes\" or \"Playfair Display\" italic for headings, \"Cormorant Garamond\" / \"Poppins\" light for body.",
+      "Background: soft animated gradient, floating rose petals and tiny golden sparkles, subtle butterflies. Gentle glassmorphism cards with thin gold borders.",
+      "Smooth fade/slide",
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository."
+    ],
+    "key_files": [],
+    "file_count": 324,
+    "commit_count": 18,
+    "latest_push": "2026-10-01",
+    "latest_commit": "Add project README",
+    "is_private": false,
+    "repo_count": 5,
+    "grouped_repos": [
+      {
+        "name": "birthady-wish-website-",
+        "github_url": "https://github.com/harishharih932-stack/birthady-wish-website-",
+        "live_url": "https://birthady-wish-website.vercel.app",
+        "language": "TypeScript",
+        "private": false
+      },
+      {
+        "name": "golden-wishes-for-ma-am",
+        "github_url": null,
+        "live_url": "https://golden-wishes-for-ma-am.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "ganesha-s-golden-blessings",
+        "github_url": null,
+        "live_url": "https://ganesha-s-golden-blessings.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "happy-ganesha-chaturthi-deekshitha-",
+        "github_url": "https://github.com/harishharih932-stack/happy-ganesha-chaturthi-deekshitha-",
+        "live_url": "https://happy-ganesha-chaturthi-deekshitha.vercel.app",
+        "language": "TypeScript",
+        "private": false
+      },
+      {
+        "name": "birthday-wishes-hub",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Verilog Lab Hub",
+    "category": "Learning",
+    "featured": false,
+    "repo": "h",
+    "problem": "HDL lab material is scattered",
+    "solution": "Verilog programs and easy lab notes in one site",
+    "highlights": [
+      "Verilog",
+      "Lab notes"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "h",
+        "url": "https://h-eight-liart.vercel.app"
+      }
+    ],
+    "languages": [
+      "HTML"
+    ],
+    "topics": [],
+    "readme_summary": "h",
+    "readme_bullets": [],
+    "key_files": [
+      "src/App.tsx",
+      "src/main.tsx",
+      "index.html",
+      "vercel.json",
+      "metadata.json",
+      "vite.config.ts"
+    ],
+    "file_count": 13,
+    "commit_count": 4,
+    "latest_push": "2026-12-20",
+    "latest_commit": "refactor: update selector grid layout to 10 columns",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "h",
+        "github_url": null,
+        "live_url": "https://h-eight-liart.vercel.app",
+        "language": "HTML",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Share Easy Link",
+    "category": "Apps",
+    "featured": false,
+    "repo": "share-easy-link",
+    "problem": "Sending videos between friends is inconvenient",
+    "solution": "Link-based video file sharing app",
+    "highlights": [
+      "File sharing",
+      "Realtime"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "share-easy-link",
+        "url": "https://share-easy-link.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "bahi mera ek frind hai vedio editor ohh 60 rupya pay kar rha @connector:google_drive:\"Google Drive\" se vedio bhej ne ku to hum ek isa system banyenge ki me is website me koi bi vedio dalu tho ohh ek link me convert hona hai ohhlink kise tho bi bheja tho ohh dusra webste jisa kulke ohh file dowload kar sake aur scaner dee scan karthe hi website ata Continue developing this project in the Lovable editor.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/integrations/supabase/client.server.ts",
+      "src/routes/index.tsx",
+      "src/components/QrCode.tsx",
+      "src/start.ts",
+      "src/router.tsx",
+      "vite.config.ts",
+      "components.json"
+    ],
+    "file_count": 87,
+    "commit_count": 5,
+    "latest_push": "2026-09-10",
+    "latest_commit": "Added real-time channel check",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "share-easy-link",
+        "github_url": null,
+        "live_url": "https://share-easy-link.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Phone-to-PC Remote Display",
+    "category": "Apps",
+    "featured": false,
+    "repo": "project-lovable-remote",
+    "problem": "Moving content from phone to PC screen takes steps",
+    "solution": "Phone controller and PC display paired by QR code",
+    "highlights": [
+      "QR pairing",
+      "Remote"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Create a modern web application with a split interface: a \"Controller Mode\" for mobile and a \"Display/Receiver Mode\" for PC, connected in real-time. 1. Create a \"Touchpad\" area. When I drag my finger on this touchpad, it should track coordinates and simulate mouse movement.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [],
+    "file_count": 0,
+    "commit_count": 5,
+    "latest_push": "2026-08-15",
+    "latest_commit": "Add project README",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "project-lovable-remote",
+        "github_url": null,
+        "live_url": null,
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Build and Chat Hub",
+    "category": "AI",
+    "featured": false,
+    "repo": "build-chat-hub",
+    "problem": "Chatting and building happen in separate tools",
+    "solution": "Web app with an AI chat option",
+    "highlights": [
+      "AI chat"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "build-chat-hub",
+        "url": "https://build-chat-hub.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "bahi dek aur build kar free to chat option kol Continue developing this project in the Lovable editor.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/routes/api/chat.ts",
+      "src/lib/ai-gateway.server.ts",
+      "src/routes/index.tsx",
+      "src/components/ai-elements/message.tsx",
+      "src/components/ai-elements/shimmer.tsx",
+      "src/components/ai-elements/conversation.tsx",
+      "src/components/ai-elements/prompt-input.tsx"
+    ],
+    "file_count": 81,
+    "commit_count": 5,
+    "latest_push": "2026-09-21",
+    "latest_commit": "Add project README",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "build-chat-hub",
+        "github_url": null,
+        "live_url": "https://build-chat-hub.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "Developer Activity Board",
+    "category": "Developer Tools",
+    "featured": false,
+    "repo": "pixel-perfect-replica",
+    "problem": "Repository activity is hard to follow",
+    "solution": "Pages for developers, repositories and activity",
+    "highlights": [
+      "Activity",
+      "Dashboard"
+    ],
+    "code_url": null,
+    "merged_repos": [],
+    "live_links": [
+      {
+        "label": "pixel-perfect-replica",
+        "url": "https://pixel-perfect-replica-livid-tau.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript"
+    ],
+    "topics": [],
+    "readme_summary": "Implement exactly the screenshot and nothing else Continue developing this project in the Lovable editor.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/routes/index.tsx",
+      "src/components/Shell.tsx",
+      "src/components/StatCard.tsx",
+      "src/components/StateBlocks.tsx",
+      "src/components/StoredContentModal.tsx",
+      "src/start.ts",
+      "src/router.tsx"
+    ],
+    "file_count": 83,
+    "commit_count": 5,
+    "latest_push": "2026-09-24",
+    "latest_commit": "Fixed live activity issues",
+    "is_private": true,
+    "repo_count": 1,
+    "grouped_repos": [
+      {
+        "name": "pixel-perfect-replica",
+        "github_url": null,
+        "live_url": "https://pixel-perfect-replica-livid-tau.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      }
+    ]
+  },
+  {
+    "title": "More Live Demos",
+    "category": "Other",
+    "featured": false,
+    "repo": null,
+    "problem": "",
+    "solution": "Smaller experiments and earlier versions",
+    "highlights": [],
+    "code_url": null,
+    "merged_repos": [
+      "pixel-perfect-display",
+      "njhgfcx",
+      "lovable-view-fix",
+      "hosting",
+      "text-mutation",
+      "hage"
+    ],
+    "live_links": [
+      {
+        "label": "pixel-perfect-display",
+        "url": "https://pixel-perfect-display-gold.vercel.app"
+      },
+      {
+        "label": "njhgfcx",
+        "url": "https://njhgfcx.vercel.app"
+      },
+      {
+        "label": "lovable-view-fix",
+        "url": "https://lovable-view-fix.vercel.app"
+      },
+      {
+        "label": "hosting",
+        "url": "https://hosting-azure-kappa.vercel.app"
+      },
+      {
+        "label": "text-mutation",
+        "url": "https://text-mutation.vercel.app"
+      },
+      {
+        "label": "hage",
+        "url": "https://hage-pink.vercel.app"
+      }
+    ],
+    "languages": [
+      "TypeScript",
+      "JavaScript"
+    ],
+    "topics": [],
+    "readme_summary": "Implement exactly the screenshot and nothing else Continue developing this project in the Lovable editor.",
+    "readme_bullets": [
+      "Ship faster: describe what you want to build and Lovable handles the code.",
+      "Stay in sync: every change made in Lovable is committed straight to this repository.",
+      "Full ownership: this code is yours. Push to main on GitHub and your changes sync back into Lovable, ready for your next prompt."
+    ],
+    "key_files": [
+      "src/server.ts",
+      "src/integrations/supabase/client.server.ts",
+      "src/routes/index.tsx",
+      "src/routes/_authenticated/app.tsx",
+      "src/components/StatusChip.tsx",
+      "src/start.ts",
+      "src/router.tsx",
+      "vite.config.ts"
+    ],
+    "file_count": 186,
+    "commit_count": 25,
+    "latest_push": "2026-10-04",
+    "latest_commit": "Add project README",
+    "is_private": true,
+    "repo_count": 6,
+    "grouped_repos": [
+      {
+        "name": "pixel-perfect-display",
+        "github_url": null,
+        "live_url": "https://pixel-perfect-display-gold.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "njhgfcx",
+        "github_url": null,
+        "live_url": "https://njhgfcx.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "lovable-view-fix",
+        "github_url": null,
+        "live_url": "https://lovable-view-fix.vercel.app",
+        "language": "TypeScript",
+        "private": true
+      },
+      {
+        "name": "hosting",
+        "github_url": null,
+        "live_url": "https://hosting-azure-kappa.vercel.app",
+        "language": "JavaScript",
+        "private": true
+      },
+      {
+        "name": "text-mutation",
+        "github_url": null,
+        "live_url": "https://text-mutation.vercel.app",
+        "language": "JavaScript",
+        "private": true
+      },
+      {
+        "name": "hage",
+        "github_url": "https://github.com/harishharih932-stack/hage",
+        "live_url": "https://hage-pink.vercel.app",
+        "language": "TypeScript",
+        "private": false
+      }
+    ]
+  }
+]
