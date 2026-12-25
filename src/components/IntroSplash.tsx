@@ -11,22 +11,28 @@ export default function IntroSplash() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
     const timer = window.setTimeout(() => {
       setVisible(false);
     }, HOLD_DURATION_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     const handleKeyDown = () => setVisible(false);
     window.addEventListener('keydown', handleKeyDown, { once: true });
 
     return () => {
-      window.clearTimeout(timer);
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevOverflow === 'hidden' ? '' : prevOverflow;
     };
-  }, []);
+  }, [visible]);
 
   return (
     <AnimatePresence>
