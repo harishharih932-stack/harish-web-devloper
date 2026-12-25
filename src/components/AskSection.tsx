@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { ArrowRight, RotateCcw } from 'lucide-react';
+import { ArrowRight, MessageCircle, RotateCcw } from 'lucide-react';
 import { usePortfolioSettings } from '../context/PortfolioSettingsContext';
+import { answerFromPortfolio } from '../utils/portfolioAnswer';
+import { buildWhatsAppUrl, formatWhatsAppDisplay } from '../utils/whatsapp';
 
 interface Exchange {
   id: string;
@@ -19,7 +21,6 @@ export default function AskSection() {
   const { profile } = usePortfolioSettings();
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [history, setHistory] = useState<Exchange[]>([]);
 
   const submitQuestion = async (rawText: string) => {
@@ -27,15 +28,29 @@ export default function AskSection() {
     if (!question || loading) return;
 
     setLoading(true);
-    setErrorMsg(null);
     setInput('');
 
+    const payloadProfile = {
+      name: profile.name,
+      role: profile.role,
+      discipline: profile.discipline,
+      collegeLabel: profile.collegeLabel,
+      cgpa: profile.cgpa,
+      email: profile.email,
+      whatsapp: profile.whatsapp,
+      githubUrl: profile.githubUrl,
+      linkedinUrl: profile.linkedinUrl,
+      summary: profile.summary,
+    };
+
+    let answer = '';
     try {
       const response = await fetch('/api/ask', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           question,
+          profile: payloadProfile,
           history: history.slice(-6).flatMap((turn) => [
             { role: 'user', content: turn.question },
             { role: 'assistant', content: turn.answer },
@@ -43,26 +58,40 @@ export default function AskSection() {
         }),
       });
 
-      const data = (await response.json()) as { answer?: string; error?: string };
-      if (!response.ok || !data.answer) {
-        throw new Error(data.error || 'Unable to reply right now.');
+      const contentType = response.headers.get('content-type') || '';
+      if (response.ok && contentType.includes('application/json')) {
+        const data = (await response.json()) as { answer?: string };
+        if (data.answer?.trim()) {
+          answer = data.answer.trim();
+        }
       }
-
-      setHistory((prev) => [
-        ...prev,
-        { id: `${Date.now()}-${prev.length}`, question, answer: data.answer! },
-      ]);
     } catch {
-      setErrorMsg(`Something went wrong. You can email me directly at ${profile.email}.`);
-    } finally {
-      setLoading(false);
+      // Static deploy or unreachable endpoint falls back to built-in portfolio knowledge
     }
+
+    if (!answer) {
+      answer = answerFromPortfolio(question, payloadProfile);
+    }
+
+    setHistory((prev) => [
+      ...prev,
+      { id: `${Date.now()}-${prev.length}`, question, answer },
+    ]);
+    setLoading(false);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     void submitQuestion(input);
   };
+
+  const lastQuestion = history[history.length - 1]?.question;
+  const whatsappUrl = buildWhatsAppUrl(
+    profile.whatsapp,
+    lastQuestion
+      ? `Hi ${profile.name}, I saw your portfolio and wanted to ask: ${lastQuestion}`
+      : `Hi ${profile.name}, I saw your portfolio and wanted to connect.`
+  );
 
   return (
     <div className="mx-auto max-w-[780px] px-4 pt-8 pb-6 sm:px-6 sm:pt-12">
@@ -74,7 +103,7 @@ export default function AskSection() {
           Any <span className="gold-word font-normal text-[1.1em]">questions?</span>
         </h2>
         <p className="mx-auto mt-1.5 max-w-md text-[13.5px] leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-          Ask about a project, how the firmware works, or what I am building next.
+          Ask about a project, how the firmware works, or message me directly on WhatsApp.
         </p>
       </div>
 
@@ -130,12 +159,6 @@ export default function AskSection() {
           </p>
         )}
 
-        {errorMsg && (
-          <p className="mb-3 rounded-xl border px-3.5 py-2 text-[12.5px]" style={{ backgroundColor: 'var(--alert-soft)', borderColor: 'var(--alert)', color: 'var(--alert)' }}>
-            {errorMsg}
-          </p>
-        )}
-
         <form onSubmit={handleSubmit} className="flex gap-2">
           <input
             type="text"
@@ -158,10 +181,7 @@ export default function AskSection() {
           {history.length > 0 && (
             <button
               type="button"
-              onClick={() => {
-                setHistory([]);
-                setErrorMsg(null);
-              }}
+              onClick={() => setHistory([])}
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border cursor-pointer hover:border-[var(--accent)] hover:text-[var(--accent)]"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--paper)', color: 'var(--ink-secondary)' }}
               aria-label="Clear conversation"
@@ -170,6 +190,22 @@ export default function AskSection() {
             </button>
           )}
         </form>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5" style={{ borderColor: 'var(--border)' }}>
+          <span className="text-[11.5px]" style={{ color: 'var(--ink-muted)' }}>
+            Prefer a direct reply?
+          </span>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[11.5px] font-medium transition-opacity hover:opacity-90"
+            style={{ backgroundColor: '#1E6F46', color: '#FFFFFF' }}
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            Message on WhatsApp ({formatWhatsAppDisplay(profile.whatsapp)})
+          </a>
+        </div>
       </div>
     </div>
   );

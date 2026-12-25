@@ -13,6 +13,7 @@ import AskSection from './components/AskSection';
 import ContactSection from './components/ContactSection';
 import CaseStudyModal from './components/CaseStudyModal';
 import SettingsDrawer from './components/SettingsDrawer';
+import IntroSplash from './components/IntroSplash';
 
 const VALID_TABS: PortfolioTab[] = ['overview', 'projects', 'live', 'credentials', 'ask'];
 
@@ -70,7 +71,7 @@ function PortfolioShell() {
   return (
     <div
       className="relative min-h-screen w-full transition-colors duration-200"
-      style={{ backgroundColor: isStudioMatchedIntro ? '#FAF7F9' : 'var(--bg)', color: 'var(--ink)' }}
+      style={{ backgroundColor: isStudioMatchedIntro ? '#FAF9F7' : 'var(--bg)', color: 'var(--ink)' }}
     >
       {!isStudioMatchedIntro && <div className="studio-backdrop" aria-hidden="true" />}
 
@@ -123,6 +124,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <PortfolioSettingsProvider>
+        <IntroSplash />
         <PortfolioShell />
       </PortfolioSettingsProvider>
     </MotionConfig>

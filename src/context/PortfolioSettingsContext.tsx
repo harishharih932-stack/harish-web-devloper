@@ -10,6 +10,7 @@ export interface EditableProfile {
   collegeLabel: string;
   cgpa: string;
   email: string;
+  whatsapp: string;
   githubUrl: string;
   githubHandle: string;
   linkedinUrl: string;
@@ -38,6 +39,7 @@ const INITIAL_PROFILE: EditableProfile = {
   collegeLabel: DEFAULT_PROFILE.collegeLabel,
   cgpa: DEFAULT_PROFILE.cgpa,
   email: DEFAULT_PROFILE.email,
+  whatsapp: DEFAULT_PROFILE.whatsapp,
   githubUrl: DEFAULT_PROFILE.githubUrl,
   githubHandle: DEFAULT_PROFILE.githubHandle,
   linkedinUrl: DEFAULT_PROFILE.linkedinUrl || '',

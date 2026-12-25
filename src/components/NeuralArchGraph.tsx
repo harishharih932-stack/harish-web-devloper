@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FileCode2, Info, Pause, Play } from 'lucide-react';
+import { Info, Pause, Play } from 'lucide-react';
 import type { Project } from '../types/project';
 import { getArchitectureForProject, type ArchNode } from '../data/architectures';
 import { BrowserCodeIcon, getNodeIcon } from '../utils/projectIcons';
@@ -16,8 +16,8 @@ interface PositionedNode extends ArchNode {
   y: number;
 }
 
-const SVG_W = 1040;
-const SVG_H = 420;
+const SVG_W = 980;
+const SVG_H = 340;
 
 function pickLayoutMode(project: Project): LayoutMode {
   const t = project.title.toLowerCase();
@@ -88,7 +88,7 @@ function computeNodePositions(nodes: ArchNode[], mode: LayoutMode): PositionedNo
       nodes.find((x) => x.isCritical && x.layer === 1) ||
       nodes[Math.floor(n / 2)];
     const cx = SVG_W / 2;
-    const cy = SVG_H / 2 - 6;
+    const cy = SVG_H / 2 - 4;
     const leftNodes = nodes.filter((x) => x.id !== hub.id && x.layer <= 1);
     const rightNodes = nodes.filter((x) => x.id !== hub.id && x.layer >= 2);
     const result: PositionedNode[] = [{ ...hub, x: cx, y: cy }];
@@ -96,8 +96,8 @@ function computeNodePositions(nodes: ArchNode[], mode: LayoutMode): PositionedNo
     const placeArc = (list: ArchNode[], side: 'left' | 'right') => {
       const count = list.length;
       if (count === 0) return;
-      const rx = 355;
-      const ry = 148;
+      const rx = 330;
+      const ry = 118;
       list.forEach((item, idx) => {
         const t = count === 1 ? 0 : (idx / (count - 1)) * 2 - 1;
         const angle = side === 'left' ? Math.PI - t * 0.88 : t * 0.88;
@@ -114,12 +114,12 @@ function computeNodePositions(nodes: ArchNode[], mode: LayoutMode): PositionedNo
   }
 
   if (mode === 'pipeline-flow') {
-    const padX = 96;
+    const padX = 92;
     const usableW = SVG_W - padX * 2;
     const sorted = [...nodes].sort((a, b) => a.layer - b.layer);
     return sorted.map((node, idx) => {
       const x = sorted.length === 1 ? SVG_W / 2 : padX + (idx / (sorted.length - 1)) * usableW;
-      const wave = idx % 2 === 0 ? -62 : 52;
+      const wave = idx % 2 === 0 ? -48 : 42;
       return { ...node, x, y: SVG_H / 2 + wave };
     });
   }
@@ -133,19 +133,19 @@ function computeNodePositions(nodes: ArchNode[], mode: LayoutMode): PositionedNo
       list.forEach((item, idx) => {
         const y =
           list.length === 1
-            ? SVG_H / 2 - 8
-            : SVG_H / 2 - 8 + (idx / (list.length - 1) - 0.5) * spread;
+            ? SVG_H / 2 - 6
+            : SVG_H / 2 - 6 + (idx / (list.length - 1) - 0.5) * spread;
         result.push({ ...item, x, y });
       });
     };
-    placeCol(left, 145, Math.min(240, left.length * 115));
-    placeCol(mid, SVG_W / 2, Math.min(260, mid.length * 110));
-    placeCol(right, SVG_W - 145, Math.min(240, right.length * 115));
+    placeCol(left, 138, Math.min(198, left.length * 96));
+    placeCol(mid, SVG_W / 2, Math.min(212, mid.length * 92));
+    placeCol(right, SVG_W - 138, Math.min(198, right.length * 96));
     return result;
   }
 
-  // layered-mesh with generous vertical spacing
-  const xs = [135, 390, 650, 905];
+  // layered-mesh with clean balanced spacing
+  const xs = [128, 370, 610, 852];
   const groups: ArchNode[][] = [[], [], [], []];
   for (const node of nodes) {
     groups[Math.max(0, Math.min(3, node.layer))].push(node);
@@ -155,7 +155,7 @@ function computeNodePositions(nodes: ArchNode[], mode: LayoutMode): PositionedNo
     const count = group.length;
     if (!count) return;
     group.forEach((item, idx) => {
-      const y = count === 1 ? SVG_H / 2 - 8 : 88 + (idx / (count - 1)) * (SVG_H - 188);
+      const y = count === 1 ? SVG_H / 2 - 6 : 68 + (idx / (count - 1)) * (SVG_H - 148);
       result.push({ ...item, x: xs[lIdx], y });
     });
   });
@@ -213,18 +213,18 @@ export default function NeuralArchGraph({ project }: NeuralArchGraphProps) {
       className="overflow-hidden rounded-[20px] border"
       style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
     >
-      {/* Clean top toolbar */}
+      {/* Clean compact toolbar */}
       <div
-        className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3"
+        className="flex flex-wrap items-center justify-between gap-2.5 border-b px-4 py-2.5"
         style={{ borderColor: 'var(--border)' }}
       >
-        <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-          <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: 'var(--accent)' }} />
-          <span className="font-mono-tech text-[10.5px] font-medium uppercase tracking-[0.14em]" style={{ color: 'var(--accent)' }}>
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <span className="h-1.5 w-1.5 rounded-full shrink-0" style={{ backgroundColor: 'var(--accent)' }} />
+          <span className="font-mono-tech text-[9.5px] font-medium uppercase tracking-[0.12em]" style={{ color: 'var(--accent)' }}>
             {LAYOUT_LABELS[mode]}
           </span>
-          <span className="hidden text-[12px] sm:inline" style={{ color: 'var(--ink-muted)' }}>
-            · Click or hover any icon to inspect below
+          <span className="hidden text-[11px] sm:inline" style={{ color: 'var(--ink-muted)' }}>
+            · Click or hover any node
           </span>
         </div>
 
@@ -234,21 +234,21 @@ export default function NeuralArchGraph({ project }: NeuralArchGraphProps) {
             setSelectedId(null);
             setAutoTrace((prev) => !prev);
           }}
-          className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono-tech text-[10px] uppercase tracking-[0.08em] cursor-pointer transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono-tech text-[9.5px] uppercase tracking-[0.08em] cursor-pointer transition-colors"
           style={{
             borderColor: autoTrace ? 'var(--accent)' : 'var(--border)',
             backgroundColor: autoTrace ? 'var(--accent-soft)' : 'var(--paper)',
             color: autoTrace ? 'var(--accent)' : 'var(--ink-secondary)',
           }}
         >
-          {autoTrace ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-          {autoTrace ? 'Tracing Flow' : 'Animate Flow'}
+          {autoTrace ? <Pause className="h-2.5 w-2.5" /> : <Play className="h-2.5 w-2.5" />}
+          {autoTrace ? 'Tracing' : 'Animate Flow'}
         </button>
       </div>
 
-      {/* Spacious, uncluttered Icon-Based Architecture Canvas (ZERO overlapping popups!) */}
-      <div className="neural-canvas arch-scroll relative overflow-x-auto px-4 py-6">
-        <div className="relative mx-auto min-w-[780px]" style={{ maxWidth: 1080 }}>
+      {/* Compact, crisp Icon-Based Architecture Canvas */}
+      <div className="neural-canvas arch-scroll relative overflow-x-auto px-3 py-4">
+        <div className="relative mx-auto min-w-[700px]" style={{ maxWidth: 980 }}>
           <svg
             viewBox={`0 0 ${SVG_W} ${SVG_H}`}
             className="block w-full h-auto select-none"
@@ -256,7 +256,7 @@ export default function NeuralArchGraph({ project }: NeuralArchGraphProps) {
           >
             <defs>
               <filter id={filterId} x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="2.6" result="blur" />
+                <feGaussianBlur stdDeviation="2.4" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
@@ -268,9 +268,9 @@ export default function NeuralArchGraph({ project }: NeuralArchGraphProps) {
               <>
                 <ellipse
                   cx={SVG_W / 2}
-                  cy={SVG_H / 2 - 6}
-                  rx="355"
-                  ry="148"
+                  cy={SVG_H / 2 - 4}
+                  rx="330"
+                  ry="118"
                   fill="none"
                   stroke="var(--border)"
                   strokeWidth="1"
@@ -278,8 +278,8 @@ export default function NeuralArchGraph({ project }: NeuralArchGraphProps) {
                 />
                 <circle
                   cx={SVG_W / 2}
-                  cy={SVG_H / 2 - 6}
-                  r="86"
+                  cy={SVG_H / 2 - 4}
+                  r="68"
                   fill="none"
                   stroke="var(--gold-line)"
                   strokeWidth="1"
@@ -361,14 +361,14 @@ export default function NeuralArchGraph({ project }: NeuralArchGraphProps) {
             })}
           </svg>
 
-          {/* Clean generously spaced icon nodes */}
+          {/* Clean compact icon nodes */}
           {positionedNodes.map((node) => {
             const leftPct = (node.x / SVG_W) * 100;
             const topPct = (node.y / SVG_H) * 100;
             const isFocus = activeId === node.id;
             const isCenterHub = mode === 'radial-hub' && Math.abs(node.x - SVG_W / 2) < 8;
             const iconKey = getNodeIcon(node.label, node.sublabel, node.protocol);
-            const sizeCls = isCenterHub ? 'h-[68px] w-[68px] rounded-[20px]' : 'h-14 w-14 rounded-[16px]';
+            const sizeCls = isCenterHub ? 'h-14 w-14 rounded-[15px]' : 'h-11 w-11 rounded-[12px]';
 
             return (
               <div
@@ -384,7 +384,7 @@ export default function NeuralArchGraph({ project }: NeuralArchGraphProps) {
                   }}
                   onMouseEnter={() => setHoveredId(node.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  whileHover={{ scale: 1.09 }}
+                  whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.94 }}
                   className={`flex ${sizeCls} items-center justify-center border transition-colors cursor-pointer`}
                   style={{
@@ -396,22 +396,22 @@ export default function NeuralArchGraph({ project }: NeuralArchGraphProps) {
                     borderColor: isFocus || node.isCritical ? 'var(--accent)' : 'var(--border-strong)',
                     color: isFocus ? 'var(--bg)' : node.isCritical ? 'var(--accent)' : 'var(--ink)',
                     boxShadow: isFocus
-                      ? '0 12px 30px rgba(0,0,0,0.22), 0 0 0 4px var(--accent-soft)'
-                      : '0 6px 18px rgba(0,0,0,0.07)',
+                      ? '0 10px 24px rgba(0,0,0,0.2), 0 0 0 3px var(--accent-soft)'
+                      : '0 4px 12px rgba(0,0,0,0.06)',
                   }}
                   aria-label={`${node.label}: ${node.sublabel}`}
                 >
                   {iconKey === 'browser-code' ? (
-                    <BrowserCodeIcon className={isCenterHub ? 'h-8 w-8' : 'h-6 w-6'} />
+                    <BrowserCodeIcon className={isCenterHub ? 'h-6 w-6' : 'h-5 w-5'} />
                   ) : (
                     (() => {
                       const LucideNode = iconKey;
-                      return <LucideNode className={isCenterHub ? 'h-7 w-7' : 'h-5 w-5'} strokeWidth={1.75} />;
+                      return <LucideNode className={isCenterHub ? 'h-5 w-5' : 'h-4 w-4'} strokeWidth={1.75} />;
                     })()
                   )}
                 </motion.button>
                 <span
-                  className="mt-2 max-w-[140px] truncate rounded-md px-2 py-0.5 text-center text-[11px] font-medium leading-tight"
+                  className="mt-1.5 max-w-[126px] truncate rounded px-1.5 py-0.5 text-center text-[10px] font-medium leading-tight"
                   style={{
                     color: isFocus ? 'var(--accent)' : 'var(--ink)',
                     backgroundColor: 'var(--surface-strong)',
@@ -426,62 +426,49 @@ export default function NeuralArchGraph({ project }: NeuralArchGraphProps) {
         </div>
       </div>
 
-      {/* Dedicated spacious Inspector Bar right BELOW the diagram — ZERO overlapping popups */}
+      {/* Compact Inspector Bar directly BELOW diagram (no raw file paths!) */}
       <div
-        className="border-t px-5 py-4 sm:px-6"
+        className="border-t px-4 py-3 sm:px-5"
         style={{ borderColor: 'var(--border)', backgroundColor: 'var(--paper)' }}
       >
         <AnimatePresence mode="wait">
           {activeNode && (
             <motion.div
               key={activeNode.id}
-              initial={{ opacity: 0, y: 4 }}
+              initial={{ opacity: 0, y: 3 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.16 }}
-              className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
+              exit={{ opacity: 0, y: -3 }}
+              transition={{ duration: 0.14 }}
             >
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.14em]"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    Layer 0{activeNode.layer + 1} · {arch.layerTitles[activeNode.layer]}
-                  </span>
-                  <span style={{ color: 'var(--border-strong)' }}>·</span>
-                  <span className="text-[14px] font-semibold" style={{ color: 'var(--ink)' }}>
-                    {activeNode.label}
-                  </span>
-                  {activeNode.protocol && (
-                    <span
-                      className="rounded-full border px-2.5 py-0.5 font-mono-tech text-[10px]"
-                      style={{ borderColor: 'var(--gold-line)', color: 'var(--ink-secondary)', backgroundColor: 'var(--surface)' }}
-                    >
-                      {activeNode.protocol}
-                    </span>
-                  )}
-                </div>
-                <p className="mt-1.5 text-[13px] leading-[1.6]" style={{ color: 'var(--ink-secondary)' }}>
-                  {activeNode.detail}
-                </p>
-              </div>
-
-              {activeNode.sourceFile && (
+              <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono-tech text-[10.5px]"
-                  style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)', color: 'var(--ink)' }}
+                  className="font-mono-tech text-[9.5px] font-medium uppercase tracking-[0.12em]"
+                  style={{ color: 'var(--accent)' }}
                 >
-                  <FileCode2 className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
-                  {activeNode.sourceFile}
+                  Layer 0{activeNode.layer + 1} · {arch.layerTitles[activeNode.layer]}
                 </span>
-              )}
+                <span style={{ color: 'var(--border-strong)' }}>·</span>
+                <span className="text-[12.5px] font-semibold" style={{ color: 'var(--ink)' }}>
+                  {activeNode.label}
+                </span>
+                {activeNode.protocol && (
+                  <span
+                    className="rounded-full border px-2 py-0.5 font-mono-tech text-[9.5px]"
+                    style={{ borderColor: 'var(--gold-line)', color: 'var(--ink-secondary)', backgroundColor: 'var(--surface)' }}
+                  >
+                    {activeNode.protocol}
+                  </span>
+                )}
+              </div>
+              <p className="mt-1 text-[12px] leading-[1.58]" style={{ color: 'var(--ink-secondary)' }}>
+                {activeNode.detail}
+              </p>
             </motion.div>
           )}
         </AnimatePresence>
 
         <div
-          className="mt-3 flex items-start gap-2 border-t pt-3 text-[12px] leading-relaxed"
+          className="mt-2.5 flex items-start gap-2 border-t pt-2.5 text-[11.5px] leading-[1.55]"
           style={{ borderColor: 'var(--border)', color: 'var(--ink-muted)' }}
         >
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} />

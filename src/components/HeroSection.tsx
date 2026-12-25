@@ -14,14 +14,16 @@ interface HeroSectionProps {
   onNavigateTab: (tab: PortfolioTab) => void;
 }
 
-const INTRO_VIDEO_SRC = '/assets/aistudio/Untitled_video__2__7cf84265.mp4';
+const INTRO_VIDEO_SRC = '/assets/aistudio/Remove_text_from_video_32928de0_dd4df9b7.mp4';
 
 export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
   const { profile, theme } = usePortfolioSettings();
   const [copied, setCopied] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [needsSoundClick, setNeedsSoundClick] = useState(false);
+  const [progress, setProgress] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const hasCustomPhoto = Boolean(profile.photoDataUrl);
 
   // Subtle floating 3D parallax so the avatar lifts gently on the slide
   const rawRotateX = useMotionValue(0);
@@ -30,6 +32,7 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
   const rotateY = useSpring(rawRotateY, { stiffness: 180, damping: 24, mass: 0.5 });
 
   useEffect(() => {
+    if (hasCustomPhoto) return;
     const video = videoRef.current;
     if (!video) return;
 
@@ -67,7 +70,7 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [hasCustomPhoto]);
 
   const handleToggleSound = async () => {
     const video = videoRef.current;
@@ -131,7 +134,7 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
       onMouseMove={handleParallaxMove}
       onMouseLeave={handleParallaxLeave}
       className="relative flex min-h-[calc(100vh-64px)] w-full flex-col justify-between overflow-x-clip px-5 pt-6 pb-5 sm:px-8 lg:px-10"
-      style={{ backgroundColor: isLight ? '#FAF7F9' : 'var(--bg)' }}
+      style={{ backgroundColor: isLight ? '#FAF9F7' : 'var(--bg)' }}
     >
       <div className="mx-auto flex w-full max-w-[1160px] flex-1 items-center">
         <div className="grid w-full grid-cols-1 items-center gap-10 py-2 lg:grid-cols-12 lg:gap-6">
@@ -270,22 +273,22 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
                 <clipPath id="harish-cutout-clip" clipPathUnits="objectBoundingBox">
                   <path
                     d="
-                      M 0.46, 0.038
-                      C 0.545, 0.038  0.605, 0.08  0.612, 0.16
-                      C 0.618, 0.24   0.608, 0.315 0.582, 0.365
-                      C 0.576, 0.39   0.60,  0.41  0.665, 0.435
-                      C 0.745, 0.46   0.79,  0.485 0.80,  0.545
-                      C 0.806, 0.568  0.825, 0.572 0.865, 0.564
-                      L 0.996, 0.562
-                      C 0.998, 0.62   0.982, 0.745 0.946, 0.868
-                      C 0.935, 0.90   0.90,  0.916 0.84,  0.916
+                      M 0.46, 0.044
+                      C 0.538, 0.044  0.592, 0.086  0.598, 0.162
+                      C 0.602, 0.236  0.594, 0.306  0.57,  0.354
+                      C 0.562, 0.382  0.584, 0.408  0.645, 0.436
+                      C 0.722, 0.462  0.768, 0.488  0.778, 0.548
+                      C 0.785, 0.572  0.805, 0.578  0.85,  0.574
+                      L 0.996, 0.572
+                      C 0.996, 0.625  0.98,  0.748  0.945, 0.87
+                      C 0.935, 0.902  0.90,  0.916  0.84,  0.916
                       Q 0.50,  0.934  0.14,  0.916
-                      C 0.068, 0.916  0.038, 0.885 0.044, 0.828
-                      C 0.055, 0.735  0.075, 0.655 0.072, 0.575
-                      C 0.07,  0.508  0.095, 0.478 0.155, 0.452
-                      C 0.23,  0.422  0.305, 0.408 0.345, 0.382
-                      C 0.362, 0.362  0.33,  0.32  0.32,  0.248
-                      C 0.31,  0.155  0.365, 0.038 0.46,  0.038
+                      C 0.068, 0.916  0.04,  0.885  0.045, 0.828
+                      C 0.056, 0.735  0.078, 0.655  0.075, 0.576
+                      C 0.073, 0.512  0.098, 0.48   0.158, 0.454
+                      C 0.236, 0.424  0.318, 0.408  0.362, 0.38
+                      C 0.376, 0.358  0.346, 0.316  0.336, 0.246
+                      C 0.328, 0.156  0.372, 0.044  0.46,  0.044
                       Z
                     "
                   />
@@ -293,96 +296,159 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
               </defs>
             </svg>
 
-            {/* Outer 3D motion wrapper: seamless on exact #FAF7F9 slide in light mode (no black halo around cutout) */}
-            <div className="relative flex flex-col items-center">
-              {/* Quiet grounded floor shadow solely beneath the bottom base so the avatar lifts naturally without edging the head/shoulders */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-3 left-1/2 h-6 w-[62%] -translate-x-1/2 rounded-full blur-2xl"
-                style={{
-                  background: isLight
-                    ? 'radial-gradient(ellipse at center, rgba(15, 23, 42, 0.14) 0%, transparent 72%)'
-                    : 'radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6) 0%, transparent 74%)',
-                }}
-              />
-
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-                style={{
-                  rotateX,
-                  rotateY,
-                  filter: isLight
-                    ? undefined
-                    : 'drop-shadow(0 30px 44px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 26px rgba(210, 178, 112, 0.2))',
-                }}
-                className="relative z-10 flex flex-col items-center will-change-transform"
-              >
-                {/* True DAR-corrected inner portrait ratio (1.07:1) clipped smoothly to Harish, chair & HP laptop */}
+            {/* Outer 3D motion wrapper: custom clean portrait if uploaded in Settings, else seamless video cutout */}
+            {hasCustomPhoto ? (
+              <div className="relative flex flex-col items-center">
                 <div
-                  className="relative overflow-hidden"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-2 left-1/2 h-8 w-[68%] -translate-x-1/2 rounded-full blur-2xl"
                   style={{
-                    width: 'clamp(285px, 42vw, 470px)',
-                    aspectRatio: '1.07 / 1',
-                    clipPath: 'url(#harish-cutout-clip)',
-                    WebkitClipPath: 'url(#harish-cutout-clip)',
+                    background: isLight
+                      ? 'radial-gradient(ellipse at center, rgba(15, 23, 42, 0.16) 0%, transparent 74%)'
+                      : 'radial-gradient(ellipse at center, rgba(210, 178, 112, 0.22) 0%, transparent 74%)',
                   }}
+                />
+                <motion.div
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut' }}
+                  style={{
+                    rotateX,
+                    rotateY,
+                    borderColor: isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.12)',
+                    boxShadow: isLight
+                      ? '0 30px 60px -28px rgba(15, 23, 42, 0.24), 0 10px 20px -12px rgba(15, 23, 42, 0.12)'
+                      : '0 32px 64px -26px rgba(0, 0, 0, 0.78)',
+                  }}
+                  className="relative z-10 overflow-hidden rounded-[28px] border will-change-transform"
                 >
-                  <video
-                    ref={videoRef}
-                    src={INTRO_VIDEO_SRC}
-                    playsInline
-                    autoPlay
-                    loop
-                    preload="auto"
-                    onClick={handleToggleSound}
-                    className="block h-full w-full cursor-pointer object-cover object-[50%_40%] border-0 outline-none select-none"
-                    aria-label="Harish introduction video"
+                  <img
+                    src={profile.photoDataUrl || ''}
+                    alt={profile.name}
+                    className="block h-[360px] w-[300px] object-cover sm:h-[420px] sm:w-[345px]"
                   />
-                </div>
-              </motion.div>
-            </div>
+                </motion.div>
+              </div>
+            ) : (
+              <>
+                <div className="relative flex flex-col items-center">
+                  {/* Soft warm studio base glow + grounded contact shadow beneath the laptop edge */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-2 left-1/2 h-8 w-[68%] -translate-x-1/2 rounded-full blur-2xl"
+                    style={{
+                      background: isLight
+                        ? 'radial-gradient(ellipse at center, rgba(154, 117, 50, 0.16) 0%, rgba(15, 23, 42, 0.12) 48%, transparent 76%)'
+                        : 'radial-gradient(ellipse at center, rgba(210, 178, 112, 0.2) 0%, rgba(0, 0, 0, 0.65) 55%, transparent 76%)',
+                    }}
+                  />
 
-            {/* Unified Apple-glass playback dock */}
-            <div className="apple-dock mt-3 inline-flex items-center gap-1 rounded-full p-1">
-              <button
-                type="button"
-                onClick={handleToggleSound}
-                className="inline-flex h-8 items-center gap-2 rounded-full px-3.5 text-[11.5px] font-medium cursor-pointer transition-colors hover:text-[var(--accent)]"
-                style={{
-                  backgroundColor: needsSoundClick ? 'var(--accent-soft)' : 'transparent',
-                  color: needsSoundClick ? 'var(--accent)' : 'var(--ink)',
-                }}
-                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-              >
-                {!isMuted && (
+                  <motion.div
+                    animate={{ y: [0, -6, 0] }}
+                    transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+                    style={{
+                      rotateX,
+                      rotateY,
+                      filter: isLight
+                        ? undefined
+                        : 'drop-shadow(0 30px 44px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 26px rgba(210, 178, 112, 0.2))',
+                    }}
+                    className="relative z-10 flex flex-col items-center will-change-transform"
+                  >
+                    {/* Exact inner studio portrait ratio (1.064:1) clipped smoothly to Harish, chair & HP laptop */}
+                    <div
+                      className="relative overflow-hidden"
+                      style={{
+                        width: 'clamp(285px, 42vw, 470px)',
+                        aspectRatio: '1.064 / 1',
+                        clipPath: 'url(#harish-cutout-clip)',
+                        WebkitClipPath: 'url(#harish-cutout-clip)',
+                      }}
+                    >
+                      <video
+                        ref={videoRef}
+                        src={INTRO_VIDEO_SRC}
+                        playsInline
+                        autoPlay
+                        loop
+                        preload="auto"
+                        onClick={handleToggleSound}
+                        onTimeUpdate={(e) => {
+                          const v = e.currentTarget;
+                          if (v.duration > 0) setProgress(v.currentTime / v.duration);
+                        }}
+                        className="block h-full w-full cursor-pointer object-cover object-[50%_40%] border-0 outline-none select-none"
+                        aria-label="Harish introduction video"
+                      />
+                    </div>
+                  </motion.div>
+                </div>
+
+                {/* Unified Apple-glass playback dock with live audio equalizer and hairline progress track */}
+                <div className="apple-dock relative mt-3 inline-flex items-center gap-1 overflow-hidden rounded-full p-1">
+                  <button
+                    type="button"
+                    onClick={handleToggleSound}
+                    className="inline-flex h-8 items-center gap-2 rounded-full px-3.5 text-[11.5px] font-medium cursor-pointer transition-colors hover:text-[var(--accent)]"
+                    style={{
+                      backgroundColor: needsSoundClick ? 'var(--accent-soft)' : 'transparent',
+                      color: needsSoundClick ? 'var(--accent)' : 'var(--ink)',
+                    }}
+                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                  >
+                    {!isMuted && !needsSoundClick ? (
+                      <span className="inline-flex h-3 items-end gap-[2px]" aria-hidden="true">
+                        {[0, 0.16, 0.32].map((delay) => (
+                          <motion.span
+                            key={delay}
+                            animate={{ scaleY: [0.35, 1, 0.45] }}
+                            transition={{ duration: 0.72, repeat: Infinity, delay, ease: 'easeInOut' }}
+                            className="h-3 w-[2px] origin-bottom rounded-full"
+                            style={{ backgroundColor: 'var(--accent)' }}
+                          />
+                        ))}
+                      </span>
+                    ) : isMuted ? (
+                      <VolumeX className="h-3.5 w-3.5" />
+                    ) : (
+                      <Volume2 className="h-3.5 w-3.5" />
+                    )}
+                    <span>{isMuted ? 'Play with sound' : 'Sound on'}</span>
+                  </button>
+
                   <span
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: 'var(--accent)' }}
+                    className="h-4 w-px"
+                    style={{ backgroundColor: 'var(--border)' }}
                     aria-hidden="true"
                   />
-                )}
-                {isMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                <span>{isMuted ? 'Play with sound' : 'Sound on'}</span>
-              </button>
 
-              <span
-                className="h-4 w-px"
-                style={{ backgroundColor: 'var(--border)' }}
-                aria-hidden="true"
-              />
+                  <button
+                    type="button"
+                    onClick={handleReplay}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[11.5px] font-medium cursor-pointer transition-colors hover:text-[var(--accent)]"
+                    style={{ color: 'var(--ink-secondary)' }}
+                    aria-label="Replay video"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    <span>Replay</span>
+                  </button>
 
-              <button
-                type="button"
-                onClick={handleReplay}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[11.5px] font-medium cursor-pointer transition-colors hover:text-[var(--accent)]"
-                style={{ color: 'var(--ink-secondary)' }}
-                aria-label="Replay video"
-              >
-                <RotateCcw className="h-3 w-3" />
-                <span>Replay</span>
-              </button>
-            </div>
+                  {/* Hairline playback progress bar along bottom inner edge */}
+                  <div
+                    className="pointer-events-none absolute right-3 bottom-0 left-3 h-[1.5px] overflow-hidden rounded-full"
+                    style={{ backgroundColor: 'rgba(154, 117, 50, 0.12)' }}
+                    aria-hidden="true"
+                  >
+                    <div
+                      className="h-full transition-[width] duration-150"
+                      style={{
+                        width: `${Math.min(100, Math.max(0, progress * 100))}%`,
+                        backgroundColor: 'var(--accent)',
+                      }}
+                    />
+                  </div>
+                </div>
+              </>
+            )}
           </motion.div>
         </div>
       </div>

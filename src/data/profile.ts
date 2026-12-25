@@ -18,6 +18,7 @@ export const PROFILE = {
   collegeLabel: 'Undergraduate Engineering Program (5th Semester)',
   cgpa: '7.6',
   email: 'sir21142@gmail.com',
+  whatsapp: '9980925121',
   githubUrl: 'https://github.com/harishharih932-stack',
   githubHandle: 'github.com/harishharih932-stack',
   linkedinUrl: null as string | null,

@@ -171,6 +171,7 @@ export default function SettingsDrawer() {
                   { label: 'Program', key: 'collegeLabel' as const, type: 'text' },
                   { label: 'CGPA', key: 'cgpa' as const, type: 'text' },
                   { label: 'Email', key: 'email' as const, type: 'email' },
+                  { label: 'WhatsApp Number', key: 'whatsapp' as const, type: 'tel' },
                   { label: 'GitHub URL', key: 'githubUrl' as const, type: 'url' },
                   { label: 'LinkedIn URL (Optional)', key: 'linkedinUrl' as const, type: 'url' },
                 ].map((field) => (
