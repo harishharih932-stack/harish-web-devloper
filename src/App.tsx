@@ -22,7 +22,11 @@ function getInitialTab(): PortfolioTab {
   return VALID_TABS.includes(hash) ? hash : 'overview';
 }
 
-function PortfolioShell() {
+interface PortfolioShellProps {
+  hasEntered: boolean;
+}
+
+function PortfolioShell({ hasEntered }: PortfolioShellProps) {
   const { theme } = usePortfolioSettings();
   const [activeTab, setActiveTab] = useState<PortfolioTab>(getInitialTab);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
@@ -87,7 +91,9 @@ function PortfolioShell() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
-              {activeTab === 'overview' && <HeroSection onNavigateTab={handleTabChange} />}
+              {activeTab === 'overview' && (
+                <HeroSection onNavigateTab={handleTabChange} hasEntered={hasEntered} />
+              )}
               {activeTab === 'projects' && <FeaturedProjects onOpenProject={handleOpenProject} />}
               {activeTab === 'live' && <ProjectArchive onOpenProject={handleOpenProject} />}
               {activeTab === 'credentials' && (
@@ -121,11 +127,13 @@ function PortfolioShell() {
 }
 
 export default function App() {
+  const [hasEntered, setHasEntered] = useState(false);
+
   return (
     <MotionConfig reducedMotion="user">
       <PortfolioSettingsProvider>
-        <IntroSplash />
-        <PortfolioShell />
+        <IntroSplash onEnter={() => setHasEntered(true)} />
+        <PortfolioShell hasEntered={hasEntered} />
       </PortfolioSettingsProvider>
     </MotionConfig>
   );

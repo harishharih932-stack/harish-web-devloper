@@ -12,17 +12,18 @@ import type { PortfolioTab } from './Navbar';
 
 interface HeroSectionProps {
   onNavigateTab: (tab: PortfolioTab) => void;
+  hasEntered?: boolean;
 }
 
 const INTRO_VIDEO_SRC = '/assets/aistudio/Remove_text_from_video_32928de0_dd4df9b7.mp4';
 
-export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
+export default function HeroSection({ onNavigateTab, hasEntered = false }: HeroSectionProps) {
   const { profile, theme } = usePortfolioSettings();
   const [copied, setCopied] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [progress, setProgress] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const unlockedRef = useRef(false);
+  const startedFromClickRef = useRef(false);
   const endedTimerRef = useRef<number | null>(null);
   const hasCustomPhoto = Boolean(profile.photoDataUrl);
 
@@ -39,42 +40,55 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
     }
   };
 
+  // Listen synchronously for the View Portfolio click so Safari/Chrome grant unmuted playback immediately
   useEffect(() => {
     if (hasCustomPhoto) return;
     const video = videoRef.current;
     if (!video) return;
 
-    let cancelled = false;
-
-    const cleanupGestureListeners = () => {
-      window.removeEventListener('pointerdown', handleUnlockGesture, true);
-      window.removeEventListener('touchstart', handleUnlockGesture, true);
-      window.removeEventListener('keydown', handleUnlockGesture, true);
+    const handleSplashUnlock = () => {
+      clearEndedTimer();
+      startedFromClickRef.current = true;
+      video.currentTime = 0;
+      video.muted = false;
+      video.volume = 1;
+      setProgress(0);
+      setIsSpeaking(true);
+      const p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          video.muted = true;
+          void video.play().catch(() => setIsSpeaking(false));
+        });
+      }
     };
 
-    const tryPlayWithFallback = async (restart: boolean, allowMuteFallback: boolean) => {
-      if (cancelled) return false;
+    window.addEventListener('portfolio:unlock-audio', handleSplashUnlock);
+    return () => {
       clearEndedTimer();
+      window.removeEventListener('portfolio:unlock-audio', handleSplashUnlock);
+    };
+  }, [hasCustomPhoto]);
 
-      if (restart) {
-        video.currentTime = 0;
-        setProgress(0);
-      }
+  // If visitor already entered earlier and returns to the Overview tab, play straight away with audio
+  useEffect(() => {
+    if (hasCustomPhoto || !hasEntered || startedFromClickRef.current) return;
+    const video = videoRef.current;
+    if (!video) return;
 
+    let cancelled = false;
+    clearEndedTimer();
+    video.currentTime = 0;
+    video.muted = false;
+    video.volume = 1;
+    setProgress(0);
+
+    const start = async () => {
       try {
-        video.muted = false;
-        video.volume = 1;
         await video.play();
-        if (!cancelled) {
-          unlockedRef.current = true;
-          setIsSpeaking(true);
-          cleanupGestureListeners();
-        }
-        return true;
+        if (!cancelled) setIsSpeaking(true);
       } catch {
-        if (cancelled) return false;
-        if (!allowMuteFallback) return false;
-
+        if (cancelled) return;
         try {
           video.muted = true;
           await video.play();
@@ -82,58 +96,15 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
         } catch {
           if (!cancelled) setIsSpeaking(false);
         }
-        return false;
       }
     };
 
-    const handleUnlockGesture = (event?: Event) => {
-      if (cancelled || unlockedRef.current) return;
-      const target = event?.target as HTMLElement | null;
-      if (target?.closest('[data-sound-control="true"]')) return;
-      // If still near the very beginning, restart so the full greeting is heard; otherwise unmute live
-      const shouldRestart = video.currentTime < 1.5 || video.paused;
-      void tryPlayWithFallback(shouldRestart, true);
-    };
-
-    const handleSplashUnlock = () => {
-      if (cancelled) return;
-      void tryPlayWithFallback(true, true);
-    };
-
-    const handleSplashDone = () => {
-      if (cancelled) return;
-      clearEndedTimer();
-      void tryPlayWithFallback(true, true);
-    };
-
-    const handleCanPlay = () => {
-      if (cancelled || unlockedRef.current || !video.paused) return;
-      void tryPlayWithFallback(false, true);
-    };
-
-    const startPlayback = async () => {
-      const ok = await tryPlayWithFallback(false, true);
-      if (!ok && !cancelled) {
-        window.addEventListener('pointerdown', handleUnlockGesture, true);
-        window.addEventListener('touchstart', handleUnlockGesture, true);
-        window.addEventListener('keydown', handleUnlockGesture, true);
-      }
-    };
-
-    video.addEventListener('canplay', handleCanPlay);
-    window.addEventListener('portfolio:unlock-audio', handleSplashUnlock);
-    window.addEventListener('portfolio:splash-done', handleSplashDone);
-    void startPlayback();
-
+    void start();
     return () => {
       cancelled = true;
       clearEndedTimer();
-      cleanupGestureListeners();
-      video.removeEventListener('canplay', handleCanPlay);
-      window.removeEventListener('portfolio:unlock-audio', handleSplashUnlock);
-      window.removeEventListener('portfolio:splash-done', handleSplashDone);
     };
-  }, [hasCustomPhoto]);
+  }, [hasCustomPhoto, hasEntered]);
 
   const handleVideoEnded = () => {
     setIsSpeaking(false);
@@ -152,7 +123,7 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
     setProgress(0);
     video.muted = false;
     video.volume = 1;
-    unlockedRef.current = true;
+    startedFromClickRef.current = true;
     try {
       await video.play();
       setIsSpeaking(true);
@@ -427,7 +398,6 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
                         ref={videoRef}
                         src={INTRO_VIDEO_SRC}
                         playsInline
-                        autoPlay
                         preload="auto"
                         onEnded={handleVideoEnded}
                         onTimeUpdate={(e) => {
