@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Check, Copy, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Copy, RotateCcw } from 'lucide-react';
 import {
   ACHIEVEMENTS,
   BUNDLE_META,
@@ -19,12 +19,11 @@ const INTRO_VIDEO_SRC = '/assets/aistudio/Remove_text_from_video_32928de0_dd4df9
 export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
   const { profile, theme } = usePortfolioSettings();
   const [copied, setCopied] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [needsSoundClick, setNeedsSoundClick] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const [progress, setProgress] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const userMutedRef = useRef(false);
   const unlockedRef = useRef(false);
+  const endedTimerRef = useRef<number | null>(null);
   const hasCustomPhoto = Boolean(profile.photoDataUrl);
 
   // Subtle floating 3D parallax so the avatar lifts gently on the slide
@@ -32,6 +31,13 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
   const rawRotateY = useMotionValue(0);
   const rotateX = useSpring(rawRotateX, { stiffness: 180, damping: 24, mass: 0.5 });
   const rotateY = useSpring(rawRotateY, { stiffness: 180, damping: 24, mass: 0.5 });
+
+  const clearEndedTimer = () => {
+    if (endedTimerRef.current !== null) {
+      window.clearTimeout(endedTimerRef.current);
+      endedTimerRef.current = null;
+    }
+  };
 
   useEffect(() => {
     if (hasCustomPhoto) return;
@@ -47,18 +53,19 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
     };
 
     const tryPlayUnmuted = async (restart: boolean) => {
-      if (cancelled || userMutedRef.current) return false;
+      if (cancelled) return false;
+      clearEndedTimer();
       try {
         if (restart) {
           video.currentTime = 0;
+          setProgress(0);
         }
         video.muted = false;
         video.volume = 1;
         await video.play();
         if (!cancelled) {
           unlockedRef.current = true;
-          setIsMuted(false);
-          setNeedsSoundClick(false);
+          setIsSpeaking(true);
           cleanupGestureListeners();
         }
         return true;
@@ -68,22 +75,23 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
     };
 
     const handleUnlockGesture = (event?: Event) => {
-      if (cancelled || unlockedRef.current || userMutedRef.current) return;
-      // Ignore direct clicks on the sound toggle button so it handles its own state
+      if (cancelled || unlockedRef.current) return;
       const target = event?.target as HTMLElement | null;
       if (target?.closest('[data-sound-control="true"]')) return;
       void tryPlayUnmuted(true);
     };
 
     const handleSplashUnlock = () => {
-      if (cancelled || userMutedRef.current) return;
+      if (cancelled) return;
       void tryPlayUnmuted(true);
     };
 
     const handleSplashDone = () => {
-      if (cancelled || userMutedRef.current) return;
+      if (cancelled) return;
+      clearEndedTimer();
       if (unlockedRef.current) {
         video.currentTime = 0;
+        setProgress(0);
         void video.play().catch(() => {});
       } else {
         void tryPlayUnmuted(true);
@@ -94,16 +102,15 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
       const ok = await tryPlayUnmuted(false);
       if (ok || cancelled) return;
 
-      // Browser blocked unmuted autoplay until a user gesture: play silently and unlock on very first interaction
+      // Fallback only if browser blocks audio before first gesture; auto-unmutes on very first click/tap/key
       try {
         video.muted = true;
         await video.play();
+        if (!cancelled) setIsSpeaking(true);
       } catch {
-        // Ignore if autoplay completely paused
+        if (!cancelled) setIsSpeaking(false);
       }
       if (!cancelled) {
-        setIsMuted(true);
-        setNeedsSoundClick(true);
         window.addEventListener('pointerdown', handleUnlockGesture, true);
         window.addEventListener('touchstart', handleUnlockGesture, true);
         window.addEventListener('keydown', handleUnlockGesture, true);
@@ -116,49 +123,39 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
 
     return () => {
       cancelled = true;
+      clearEndedTimer();
       cleanupGestureListeners();
       window.removeEventListener('portfolio:unlock-audio', handleSplashUnlock);
       window.removeEventListener('portfolio:splash-done', handleSplashDone);
     };
   }, [hasCustomPhoto]);
 
-  const handleToggleSound = async () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const nextMuted = !video.muted;
-    userMutedRef.current = nextMuted;
-    video.muted = nextMuted;
-    if (!nextMuted) {
-      video.volume = 1;
-      unlockedRef.current = true;
-    }
-    setIsMuted(nextMuted);
-    setNeedsSoundClick(false);
-    if (video.paused) {
-      try {
-        await video.play();
-      } catch {
-        // Ignore
-      }
-    }
+  const handleVideoEnded = () => {
+    setIsSpeaking(false);
+    setProgress(1);
+    clearEndedTimer();
+    // Wait briefly after the final word finishes, then open Projects automatically
+    endedTimerRef.current = window.setTimeout(() => {
+      onNavigateTab('projects');
+    }, 450);
   };
 
   const handleReplay = async () => {
     const video = videoRef.current;
     if (!video) return;
-    userMutedRef.current = false;
+    clearEndedTimer();
     video.currentTime = 0;
+    setProgress(0);
     video.muted = false;
     video.volume = 1;
     unlockedRef.current = true;
-    setIsMuted(false);
-    setNeedsSoundClick(false);
     try {
       await video.play();
+      setIsSpeaking(true);
     } catch {
       video.muted = true;
-      setIsMuted(true);
       await video.play().catch(() => {});
+      setIsSpeaking(true);
     }
   };
 
@@ -427,53 +424,45 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
                         src={INTRO_VIDEO_SRC}
                         playsInline
                         autoPlay
-                        loop
                         preload="auto"
-                        data-sound-control="true"
-                        onClick={handleToggleSound}
+                        onEnded={handleVideoEnded}
                         onTimeUpdate={(e) => {
                           const v = e.currentTarget;
                           if (v.duration > 0) setProgress(v.currentTime / v.duration);
                         }}
-                        className="block h-full w-full cursor-pointer object-cover object-[50%_40%] border-0 outline-none select-none"
+                        className="block h-full w-full object-cover object-[50%_40%] border-0 outline-none select-none"
                         aria-label="Harish introduction video"
                       />
                     </div>
                   </motion.div>
                 </div>
 
-                {/* Unified Apple-glass playback dock with live audio equalizer and hairline progress track */}
-                <div className="apple-dock relative mt-3 inline-flex items-center gap-1 overflow-hidden rounded-full p-1">
-                  <button
-                    type="button"
-                    data-sound-control="true"
-                    onClick={handleToggleSound}
-                    className="inline-flex h-8 items-center gap-2 rounded-full px-3.5 text-[11.5px] font-medium cursor-pointer transition-colors hover:text-[var(--accent)]"
-                    style={{
-                      backgroundColor: needsSoundClick ? 'var(--accent-soft)' : 'transparent',
-                      color: needsSoundClick ? 'var(--accent)' : 'var(--ink)',
-                    }}
-                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                {/* Minimal Apple-glass playback dock — no mute option, auto-advances to Projects on completion */}
+                <div className="apple-dock relative mt-3 inline-flex items-center gap-1.5 overflow-hidden rounded-full px-2 py-1">
+                  <span
+                    className="inline-flex h-8 items-center gap-2 pl-2 pr-1 text-[11px] font-medium"
+                    style={{ color: 'var(--ink-muted)' }}
+                    aria-hidden="true"
                   >
-                    {!isMuted && !needsSoundClick ? (
-                      <span className="inline-flex h-3 items-end gap-[2px]" aria-hidden="true">
-                        {[0, 0.16, 0.32].map((delay) => (
-                          <motion.span
-                            key={delay}
-                            animate={{ scaleY: [0.35, 1, 0.45] }}
-                            transition={{ duration: 0.72, repeat: Infinity, delay, ease: 'easeInOut' }}
-                            className="h-3 w-[2px] origin-bottom rounded-full"
-                            style={{ backgroundColor: 'var(--accent)' }}
-                          />
-                        ))}
-                      </span>
-                    ) : isMuted ? (
-                      <VolumeX className="h-3.5 w-3.5" />
-                    ) : (
-                      <Volume2 className="h-3.5 w-3.5" />
-                    )}
-                    <span>{isMuted ? 'Play with sound' : 'Sound on'}</span>
-                  </button>
+                    <span className="inline-flex h-3 items-end gap-[2px]">
+                      {[0, 0.16, 0.32].map((delay) => (
+                        <motion.span
+                          key={delay}
+                          animate={isSpeaking ? { scaleY: [0.35, 1, 0.45] } : { scaleY: 0.35 }}
+                          transition={
+                            isSpeaking
+                              ? { duration: 0.72, repeat: Infinity, delay, ease: 'easeInOut' }
+                              : { duration: 0.2 }
+                          }
+                          className="h-3 w-[2px] origin-bottom rounded-full"
+                          style={{ backgroundColor: 'var(--accent)' }}
+                        />
+                      ))}
+                    </span>
+                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.08em]">
+                      {isSpeaking ? 'Intro' : 'Done'}
+                    </span>
+                  </span>
 
                   <span
                     className="h-4 w-px"

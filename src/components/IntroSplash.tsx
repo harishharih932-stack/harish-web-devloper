@@ -144,6 +144,13 @@ export default function IntroSplash() {
                   style={{ backgroundColor: GOLD }}
                 />
               </div>
+
+              <span
+                className="font-mono-tech text-[9.5px] uppercase tracking-[0.22em]"
+                style={{ color: 'rgba(22,20,18,0.42)' }}
+              >
+                Tap to enter
+              </span>
             </motion.div>
           </div>
         </motion.div>
