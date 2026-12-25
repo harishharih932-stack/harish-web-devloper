@@ -10,9 +10,15 @@ const CANVAS_BG = '#FAF9F7';
 export default function IntroSplash() {
   const [visible, setVisible] = useState(true);
 
+  const dismissWithAudio = () => {
+    window.dispatchEvent(new CustomEvent('portfolio:unlock-audio'));
+    setVisible(false);
+  };
+
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setVisible(false);
+      window.dispatchEvent(new CustomEvent('portfolio:splash-done'));
     }, HOLD_DURATION_MS);
 
     return () => {
@@ -25,7 +31,10 @@ export default function IntroSplash() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const handleKeyDown = () => setVisible(false);
+    const handleKeyDown = () => {
+      window.dispatchEvent(new CustomEvent('portfolio:unlock-audio'));
+      setVisible(false);
+    };
     window.addEventListener('keydown', handleKeyDown, { once: true });
 
     return () => {
@@ -42,7 +51,8 @@ export default function IntroSplash() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          onClick={() => setVisible(false)}
+          onClick={dismissWithAudio}
+          data-sound-control="true"
           className="fixed inset-0 z-[100] flex cursor-pointer select-none flex-col items-center justify-center px-6"
           style={{ backgroundColor: CANVAS_BG }}
           role="presentation"

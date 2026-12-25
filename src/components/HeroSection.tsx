@@ -23,6 +23,8 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
   const [needsSoundClick, setNeedsSoundClick] = useState(false);
   const [progress, setProgress] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const userMutedRef = useRef(false);
+  const unlockedRef = useRef(false);
   const hasCustomPhoto = Boolean(profile.photoDataUrl);
 
   // Subtle floating 3D parallax so the avatar lifts gently on the slide
@@ -38,37 +40,85 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
 
     let cancelled = false;
 
-    const startPlayback = async () => {
+    const cleanupGestureListeners = () => {
+      window.removeEventListener('pointerdown', handleUnlockGesture, true);
+      window.removeEventListener('touchstart', handleUnlockGesture, true);
+      window.removeEventListener('keydown', handleUnlockGesture, true);
+    };
+
+    const tryPlayUnmuted = async (restart: boolean) => {
+      if (cancelled || userMutedRef.current) return false;
       try {
+        if (restart) {
+          video.currentTime = 0;
+        }
         video.muted = false;
         video.volume = 1;
         await video.play();
         if (!cancelled) {
+          unlockedRef.current = true;
           setIsMuted(false);
           setNeedsSoundClick(false);
+          cleanupGestureListeners();
         }
+        return true;
       } catch {
-        if (cancelled) return;
-        try {
-          video.muted = true;
-          await video.play();
-          if (!cancelled) {
-            setIsMuted(true);
-            setNeedsSoundClick(true);
-          }
-        } catch {
-          if (!cancelled) {
-            setIsMuted(true);
-            setNeedsSoundClick(true);
-          }
-        }
+        return false;
       }
     };
 
+    const handleUnlockGesture = (event?: Event) => {
+      if (cancelled || unlockedRef.current || userMutedRef.current) return;
+      // Ignore direct clicks on the sound toggle button so it handles its own state
+      const target = event?.target as HTMLElement | null;
+      if (target?.closest('[data-sound-control="true"]')) return;
+      void tryPlayUnmuted(true);
+    };
+
+    const handleSplashUnlock = () => {
+      if (cancelled || userMutedRef.current) return;
+      void tryPlayUnmuted(true);
+    };
+
+    const handleSplashDone = () => {
+      if (cancelled || userMutedRef.current) return;
+      if (unlockedRef.current) {
+        video.currentTime = 0;
+        void video.play().catch(() => {});
+      } else {
+        void tryPlayUnmuted(true);
+      }
+    };
+
+    const startPlayback = async () => {
+      const ok = await tryPlayUnmuted(false);
+      if (ok || cancelled) return;
+
+      // Browser blocked unmuted autoplay until a user gesture: play silently and unlock on very first interaction
+      try {
+        video.muted = true;
+        await video.play();
+      } catch {
+        // Ignore if autoplay completely paused
+      }
+      if (!cancelled) {
+        setIsMuted(true);
+        setNeedsSoundClick(true);
+        window.addEventListener('pointerdown', handleUnlockGesture, true);
+        window.addEventListener('touchstart', handleUnlockGesture, true);
+        window.addEventListener('keydown', handleUnlockGesture, true);
+      }
+    };
+
+    window.addEventListener('portfolio:unlock-audio', handleSplashUnlock);
+    window.addEventListener('portfolio:splash-done', handleSplashDone);
     void startPlayback();
 
     return () => {
       cancelled = true;
+      cleanupGestureListeners();
+      window.removeEventListener('portfolio:unlock-audio', handleSplashUnlock);
+      window.removeEventListener('portfolio:splash-done', handleSplashDone);
     };
   }, [hasCustomPhoto]);
 
@@ -76,7 +126,12 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
     const video = videoRef.current;
     if (!video) return;
     const nextMuted = !video.muted;
+    userMutedRef.current = nextMuted;
     video.muted = nextMuted;
+    if (!nextMuted) {
+      video.volume = 1;
+      unlockedRef.current = true;
+    }
     setIsMuted(nextMuted);
     setNeedsSoundClick(false);
     if (video.paused) {
@@ -91,8 +146,11 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
   const handleReplay = async () => {
     const video = videoRef.current;
     if (!video) return;
+    userMutedRef.current = false;
     video.currentTime = 0;
     video.muted = false;
+    video.volume = 1;
+    unlockedRef.current = true;
     setIsMuted(false);
     setNeedsSoundClick(false);
     try {
@@ -371,6 +429,7 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
                         autoPlay
                         loop
                         preload="auto"
+                        data-sound-control="true"
                         onClick={handleToggleSound}
                         onTimeUpdate={(e) => {
                           const v = e.currentTarget;
@@ -387,6 +446,7 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
                 <div className="apple-dock relative mt-3 inline-flex items-center gap-1 overflow-hidden rounded-full p-1">
                   <button
                     type="button"
+                    data-sound-control="true"
                     onClick={handleToggleSound}
                     className="inline-flex h-8 items-center gap-2 rounded-full px-3.5 text-[11.5px] font-medium cursor-pointer transition-colors hover:text-[var(--accent)]"
                     style={{
@@ -423,6 +483,7 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
 
                   <button
                     type="button"
+                    data-sound-control="true"
                     onClick={handleReplay}
                     className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[11.5px] font-medium cursor-pointer transition-colors hover:text-[var(--accent)]"
                     style={{ color: 'var(--ink-secondary)' }}
