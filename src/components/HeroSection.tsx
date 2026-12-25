@@ -52,14 +52,16 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
       window.removeEventListener('keydown', handleUnlockGesture, true);
     };
 
-    const tryPlayUnmuted = async (restart: boolean) => {
+    const tryPlayWithFallback = async (restart: boolean, allowMuteFallback: boolean) => {
       if (cancelled) return false;
       clearEndedTimer();
+
+      if (restart) {
+        video.currentTime = 0;
+        setProgress(0);
+      }
+
       try {
-        if (restart) {
-          video.currentTime = 0;
-          setProgress(0);
-        }
         video.muted = false;
         video.volume = 1;
         await video.play();
@@ -70,6 +72,16 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
         }
         return true;
       } catch {
+        if (cancelled) return false;
+        if (!allowMuteFallback) return false;
+
+        try {
+          video.muted = true;
+          await video.play();
+          if (!cancelled) setIsSpeaking(true);
+        } catch {
+          if (!cancelled) setIsSpeaking(false);
+        }
         return false;
       }
     };
@@ -78,45 +90,37 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
       if (cancelled || unlockedRef.current) return;
       const target = event?.target as HTMLElement | null;
       if (target?.closest('[data-sound-control="true"]')) return;
-      void tryPlayUnmuted(true);
+      // If still near the very beginning, restart so the full greeting is heard; otherwise unmute live
+      const shouldRestart = video.currentTime < 1.5 || video.paused;
+      void tryPlayWithFallback(shouldRestart, true);
     };
 
     const handleSplashUnlock = () => {
       if (cancelled) return;
-      void tryPlayUnmuted(true);
+      void tryPlayWithFallback(true, true);
     };
 
     const handleSplashDone = () => {
       if (cancelled) return;
       clearEndedTimer();
-      if (unlockedRef.current) {
-        video.currentTime = 0;
-        setProgress(0);
-        void video.play().catch(() => {});
-      } else {
-        void tryPlayUnmuted(true);
-      }
+      void tryPlayWithFallback(true, true);
+    };
+
+    const handleCanPlay = () => {
+      if (cancelled || unlockedRef.current || !video.paused) return;
+      void tryPlayWithFallback(false, true);
     };
 
     const startPlayback = async () => {
-      const ok = await tryPlayUnmuted(false);
-      if (ok || cancelled) return;
-
-      // Fallback only if browser blocks audio before first gesture; auto-unmutes on very first click/tap/key
-      try {
-        video.muted = true;
-        await video.play();
-        if (!cancelled) setIsSpeaking(true);
-      } catch {
-        if (!cancelled) setIsSpeaking(false);
-      }
-      if (!cancelled) {
+      const ok = await tryPlayWithFallback(false, true);
+      if (!ok && !cancelled) {
         window.addEventListener('pointerdown', handleUnlockGesture, true);
         window.addEventListener('touchstart', handleUnlockGesture, true);
         window.addEventListener('keydown', handleUnlockGesture, true);
       }
     };
 
+    video.addEventListener('canplay', handleCanPlay);
     window.addEventListener('portfolio:unlock-audio', handleSplashUnlock);
     window.addEventListener('portfolio:splash-done', handleSplashDone);
     void startPlayback();
@@ -125,6 +129,7 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
       cancelled = true;
       clearEndedTimer();
       cleanupGestureListeners();
+      video.removeEventListener('canplay', handleCanPlay);
       window.removeEventListener('portfolio:unlock-audio', handleSplashUnlock);
       window.removeEventListener('portfolio:splash-done', handleSplashDone);
     };
@@ -134,7 +139,6 @@ export default function HeroSection({ onNavigateTab }: HeroSectionProps) {
     setIsSpeaking(false);
     setProgress(1);
     clearEndedTimer();
-    // Wait briefly after the final word finishes, then open Projects automatically
     endedTimerRef.current = window.setTimeout(() => {
       onNavigateTab('projects');
     }, 450);
